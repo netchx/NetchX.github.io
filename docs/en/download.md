@@ -1,0 +1,39 @@
+# Download Netch
+
+Latest version: `2.1.5`
+
+[Download from GitHub Releases](https://github.com/NetchX/Netch/releases/latest)
+
+## Packages
+
+| Package | Runtime | Best for |
+| --- | --- | --- |
+| **Self-contained** | Includes .NET 10 and Windows App SDK | Most users; no extra runtime |
+| **Framework-dependent** | Requires .NET 10 Runtime (x64) | Systems that already have the runtime |
+
+Both packages are published as `.7z` archives and include the proxy cores, drivers, rules, licenses and runtime files.
+
+## Requirements
+
+| Item | Requirement |
+| --- | --- |
+| System | Windows 10 1809+ / Windows 11 x64 |
+| Permissions | Administrator |
+| Process mode | Windows BFE service |
+| Share mode | Npcap and Visual C++ v14 (x64) |
+| Framework-dependent package | .NET 10 Runtime (x64) |
+
+## Install
+
+1. Download the package.
+2. Extract it completely and keep the directory structure.
+3. Run `Netch.App.exe` as administrator.
+4. Import nodes and create a scene.
+
+Do not run Netch directly from the archive or copy `Netch.App.exe` out of its directory.
+
+## Verify and update
+
+Each Release page includes SHA256 hashes for both archives. For a manual update, extract to a new folder and copy `mode/` and `data/` from the old installation.
+
+When updating from `2.0.0` in the app, install `2.1.1` first.

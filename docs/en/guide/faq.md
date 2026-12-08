@@ -1,0 +1,42 @@
+# FAQ
+
+## Why does Netch need administrator permissions?
+
+Process mode loads the NetFilter driver, TUN mode creates a virtual network adapter, and Web Proxy changes the system proxy. These operations require elevation.
+
+## Which Windows versions are supported?
+
+Windows 10 1809+ and Windows 11 x64. ARM64 devices cannot load the bundled x64 drivers.
+
+## Process mode fails to start. What should I check?
+
+Confirm that the Windows BFE service is running, then check whether security software is blocking Netch's driver or Redirector component. Netch's environment diagnostics list missing or outdated files.
+
+## Anti-cheat software reports netfilter2.sys as incompatible. What should I do?
+
+Process mode uses the NetFilter driver. The first time you enable Process mode, Netch may install and register `netfilter2.sys` in the Windows drivers directory. Disconnecting does not uninstall the driver. Some anti-cheat services, such as Riot Vanguard, treat it as incompatible software and show `VAN: INCOMPATIBLE SOFTWARE`.
+
+- Netch does not provide a way to bypass anti-cheat checks and cannot guarantee compatibility with every anti-cheat service.
+- If you no longer use Process mode, run "Uninstall NF driver service" from the maintenance actions in Settings, then restart Windows.
+- Switching to TUN or Web Proxy mode does not guarantee that anti-cheat checks will pass. Follow the game's and anti-cheat service's official guidance.
+- Related report: [#1218](https://github.com/NetchX/Netch/issues/1218)
+
+## Does TUN mode support older CPUs?
+
+Yes. TUN mode uses the baseline x64 build of tun2socks and does not require AVX2.
+
+## What does Share mode require?
+
+Npcap and the Microsoft Visual C++ v14 (x64) runtime. The Downloads page checks these dependencies before probing or updating pcap2socks.
+
+## Which package should I download?
+
+Choose the self-contained package first; it requires no external runtime. The framework-dependent package is smaller but requires .NET 10 Runtime (x64).
+
+## Will an update remove my settings?
+
+In-app updates preserve `data/`, `logging/` and `mode/`. For a manual update, extract to a new folder, then copy `mode/` and `data/` from the old installation.
+
+## Where can I report a problem?
+
+Open an issue on [GitHub Issues](https://github.com/NetchX/Netch/issues) and include the app version, Windows version, logs and reproduction steps.

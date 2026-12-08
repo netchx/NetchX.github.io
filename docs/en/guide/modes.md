@@ -1,0 +1,23 @@
+# Modes
+
+Netch provides four modes. Process mode is the usual choice for PC games, TUN covers a wider range of traffic, Share serves consoles and LAN devices, and Web Proxy handles browser traffic only.
+
+| Mode | Mechanism | Use case | Extra requirement |
+| --- | --- | --- | --- |
+| **Process** | NetFilter driver matches processes and destination IPs | PC games, real-time connection monitoring and hot rules | Windows BFE service |
+| **TUN** | WinTUN + tun2socks + built-in AioDNS | Games that are hard to capture, UWP apps and global/split routing | x64 CPU without AVX2 is supported |
+| **Share** | `pcap2socks` packet capture forwarding | Consoles (PS / Xbox / Switch) and LAN devices | Npcap and VC++ x64 |
+| **Web Proxy** | Local mixed port + WinINet / PAC system proxy | Browsers and daily web traffic, no driver or UDP requirement | None |
+
+## Combining modes
+
+A scene can select multiple **Process** targets and run **Web Proxy** or **Share** alongside them.
+
+**TUN** can merge multiple routes, but cannot be combined with the other three mode types.
+
+## Choosing a mode
+
+- Accelerate specific games: start with Process mode.
+- The game cannot be captured, or you need global routing: use TUN mode.
+- Consoles, Switch or other LAN devices: use Share mode.
+- Browser traffic only: use Web Proxy mode; no driver is required.

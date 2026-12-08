@@ -1,0 +1,75 @@
+:root {
+  --vp-font-family-base: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --vp-font-family-mono: "Cascadia Code", Consolas, monospace;
+  --vp-c-brand-1: #1f6feb;
+  --vp-c-brand-2: #185abc;
+  --vp-c-brand-3: #124a99;
+  --vp-c-brand-soft: rgba(31, 111, 235, 0.1);
+  --vp-c-bg: #fbfbfa;
+  --vp-c-bg-alt: #f4f4f2;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-divider: #e7e7e3;
+  --vp-c-text-1: #171717;
+  --vp-c-text-2: #5f5f5b;
+  --vp-c-text-3: #8a8a84;
+  --vp-nav-bg-color: rgba(251, 251, 250, 0.9);
+  --vp-home-hero-name-color: #171717;
+  --vp-layout-max-width: 1280px;
+}
+
+.dark {
+  --vp-c-bg: #0d0e10;
+  --vp-c-bg-alt: #141518;
+  --vp-c-bg-elv: #18191c;
+  --vp-c-divider: #27282d;
+  --vp-c-text-1: #f1f1ee;
+  --vp-c-text-2: #b7b7b1;
+  --vp-c-text-3: #85857f;
+  --vp-nav-bg-color: rgba(13, 14, 16, 0.9);
+  --vp-home-hero-name-color: #f1f1ee;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--vp-c-bg);
+}
+
+.VPNavBar {
+  backdrop-filter: saturate(140%) blur(14px);
+}
+
+.VPNavBarTitle .title {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.VPNavBarMenuLink {
+  font-size: 14px;
+}
+
+.VPPage {
+  padding: 0 !important;
+}
+
+.VPPage > .container {
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+.VPPage .content {
+  padding: 0 !important;
+}
+
+.VPPage .content-container {
+  max-width: none !important;
+}
+
+@media (min-width: 960px) {
+  .VPNavBar .content {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
