@@ -18,6 +18,19 @@ Open the **Nodes** page and import a subscription, a share link from the clipboa
 
 Clash YAML, common proxy URIs and QR codes are supported. The node list refreshes after a subscription update.
 
+### Subscription User-Agent {#subscription-user-agent}
+
+In **2.1.5**, edit the subscription on the **Nodes** page, enter the User-Agent your provider recommends, then save and refresh the subscription.
+
+**Development builds** use Chrome’s User-Agent by default when fetching subscriptions. Go to **Settings → Network → Subscription User-Agent** to change the global default or add, edit and remove favorites. This setting only changes the `User-Agent` header on subscription requests. Other downloads are unaffected.
+
+In the setup wizard or when adding or editing a subscription on the **Nodes** page, you can follow the global default, choose a preset or favorite, or enter a custom value. The subscription editor also lets you name a custom value and save it as a favorite.
+
+Existing subscriptions with a blank User-Agent follow the global default. Each subscription keeps any value you selected or entered, even after you change the default, edit a favorite or remove it.
+
+<img class="subscription-preview light-only" src="/subscription-ua-en.png" alt="Subscription editor preview with User-Agent set to follow the global Chrome preset" />
+<img class="subscription-preview dark-only" src="/subscription-ua-en-dark.png" alt="Subscription editor preview with User-Agent set to follow the global Chrome preset" />
+
 ## 4. Create a scene
 
 Create a scene on the **Scenes** page:

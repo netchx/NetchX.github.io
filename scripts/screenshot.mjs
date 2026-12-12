@@ -24,6 +24,52 @@ const mime = {
   '.woff2': 'font/woff2'
 }
 
+// npm run screenshot -- --subscription-only works without the local Scenes mockup.
+async function captureSubscriptionPreview(browser) {
+  const page = await browser.newPage({ offline: true, deviceScaleFactor: 2 })
+  for (const en of [false, true]) {
+    await page.setContent(`<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
+      :root { color-scheme: light dark; --accent: light-dark(#005fb8, #60cdff); --line: light-dark(#e5e5e5, #ffffff17) }
+      body { margin: 0; color: light-dark(#1b1b1b, white); font: 14px "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif }
+      main { width: 440px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: light-dark(white, #2b2b2b) }
+      section { display: grid; gap: 14px; padding: 20px 24px }
+      strong { font-size: 20px; font-weight: 600 }
+      label, small { display: block; color: light-dark(#616161, #c5c5c5) }
+      small { font-size: 12px; line-height: 1.45; margin-top: 5px }
+      div, button { padding: 6px 9px; border-radius: 5px; background: light-dark(white, #ffffff0f); border: 1px solid var(--line); color: inherit; font: inherit }
+      div { margin-top: 4px; border-bottom-color: light-dark(#8a8a8a, #ffffff8b) }
+      .choice { border-bottom: 2px solid var(--accent) }
+      .choice::after { content: ""; float: right; width: 7px; height: 7px; margin: 3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) }
+      b { display: inline-grid; place-content: center; margin-right: 8px; width: 18px; height: 18px; border-radius: 3px; font-weight: 400 }
+      footer { display: flex; gap: 8px; padding: 18px 24px; border-top: 1px solid var(--line); background: light-dark(#f3f3f3, #202020) }
+      button { flex: 1 }
+      b, button:first-child { color: light-dark(white, black); background: var(--accent); border-color: var(--accent) }
+    </style><main>
+      <section>
+        <strong>${en ? 'Subscription' : '订阅'}</strong>
+        <article><label>${en ? 'Name' : '名称'}</label><div>Office</div></article>
+        <article><label>${en ? 'Subscription URL' : '订阅链接'}</label><div>https://sub.example.com/...</div></article>
+        <article><label>${en ? 'Auto-update interval (hours, 0 = manual)' : '自动更新间隔（小时，0 为手动）'}</label><div>6</div></article>
+        <article>
+          <label>User-Agent</label>
+          <div class="choice">${en ? 'Follow global (Chrome · Windows)' : '跟随全局（当前：Chrome · Windows）'}</div>
+          <small>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36</small>
+        </article>
+        <span><b>✓</b>${en ? 'Enabled' : '启用'}</span>
+      </section>
+      <footer><button>${en ? 'Save' : '保存'}</button><button>${en ? 'Cancel' : '取消'}</button></footer>
+    </main></html>`)
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme })
+      await page.locator('main').screenshot({
+        path: path.join(root, 'docs', 'public', `subscription-ua${en ? '-en' : ''}${colorScheme === 'dark' ? '-dark' : ''}.png`),
+        omitBackground: true
+      })
+    }
+  }
+  await page.close()
+}
+
 async function captureAppPreview(browser) {
   if (!existsSync(mockupPath)) {
     throw new Error(`WinUI mockup not found: ${mockupPath}`)
@@ -155,11 +201,8 @@ async function captureHeading(browser, url, heading, output) {
   await context.close()
 }
 
-await mkdir(previewDir, { recursive: true })
-const browser = await chromium.launch({ headless: true, channel: 'msedge' })
-
-try {
-  await captureAppPreview(browser)
+async function captureSitePreviews(browser) {
+  await mkdir(previewDir, { recursive: true })
   execFileSync('npm', ['run', 'build'], { cwd: root, stdio: 'inherit', shell: true })
 
   const server = await startServer()
@@ -260,8 +303,18 @@ try {
   } finally {
     server.close()
   }
+}
+
+const subscriptionOnly = process.argv.includes('--subscription-only')
+const browser = await chromium.launch({ headless: true, channel: 'msedge' })
+try {
+  await captureSubscriptionPreview(browser)
+  if (!subscriptionOnly) {
+    await captureAppPreview(browser)
+    await captureSitePreviews(browser)
+  }
 } finally {
   await browser.close()
 }
 
-console.log(`Preview images written to ${previewDir}`)
+console.log(`Preview images written to ${subscriptionOnly ? path.join(root, 'docs', 'public') : previewDir}`)

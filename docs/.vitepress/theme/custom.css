@@ -67,6 +67,16 @@ body {
   max-width: none !important;
 }
 
+.vp-doc .subscription-preview {
+  width: min(440px, 100%);
+  margin: 20px auto;
+}
+
+html.dark .vp-doc .subscription-preview.light-only,
+html:not(.dark) .vp-doc .subscription-preview.dark-only {
+  display: none;
+}
+
 @media (min-width: 960px) {
   .VPNavBar .content {
     padding-left: 32px;

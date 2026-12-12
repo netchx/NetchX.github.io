@@ -18,6 +18,19 @@
 
 支持 Clash YAML、常见代理 URI 与二维码导入。订阅更新后，节点列表会按当前配置刷新。
 
+### 订阅 User-Agent {#subscription-user-agent}
+
+**2.1.5** 可在「节点」页编辑订阅，手动填写服务商要求的 User-Agent，保存后更新订阅。
+
+**开发版** 默认使用 Chrome 的 User-Agent 下载订阅。在「设置 → 网络 → 订阅 User-Agent」中，可以更改全局默认值，也可以添加、编辑或删除常用项。此设置只影响订阅请求的 `User-Agent`，不影响其他下载。
+
+在首次向导中导入订阅，或在「节点」页添加、编辑订阅时，可以跟随全局默认，也可以单独选择内置预设、常用项或输入自定义值。在订阅编辑窗口中，还可以给自定义值命名并加入常用。
+
+已有订阅的 User-Agent 留空时，会跟随全局默认。单独选择或手填的值会保留，修改全局默认或编辑、删除常用项都不会覆盖它。
+
+<img class="subscription-preview light-only" src="/subscription-ua.png" alt="订阅编辑示意图，User-Agent 跟随全局默认的 Chrome 预设" />
+<img class="subscription-preview dark-only" src="/subscription-ua-dark.png" alt="订阅编辑示意图，User-Agent 跟随全局默认的 Chrome 预设" />
+
 ## 4. 创建场景
 
 在「场景」页面新建场景：

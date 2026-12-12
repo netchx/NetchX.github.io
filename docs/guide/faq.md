@@ -8,6 +8,10 @@
 
 支持 Windows 10 1809+ 与 Windows 11 x64。ARM64 设备无法加载随包提供的 x64 驱动。
 
+## 为什么同一个订阅链接在其他客户端能导入，Netch 却找不到节点？
+
+部分服务会根据 [User-Agent](./getting-started.md#subscription-user-agent) 返回不同格式的内容。在「节点」页编辑这条订阅，按服务商建议填写 User-Agent，例如 `clash-verge/v2.5.10` 或 `v2rayN/7.25.6`。开发版也可以直接选择预设。保存后更新这条订阅即可。
+
 ## 进程模式启动失败怎么办？
 
 先确认系统 BFE 服务正在运行，再检查杀毒软件是否拦截了 Netch 的驱动或 Redirector 组件。Netch 的环境诊断会列出缺失或过期的文件。
