@@ -31,6 +31,12 @@
 <img class="subscription-preview light-only" src="/subscription-ua.png" alt="订阅编辑示意图，User-Agent 跟随全局默认的 Chrome 预设" />
 <img class="subscription-preview dark-only" src="/subscription-ua-dark.png" alt="订阅编辑示意图，User-Agent 跟随全局默认的 Chrome 预设" />
 
+### 出站 DNS {#outbound-dns}
+
+在「设置 → 网络 → DNS」中，出站 DNS 用于解析节点域名和直接连接的 AioDNS 上游域名。如果本机 DNS 服务监听其他端口，可以填写 `127.0.0.1:5353` 或 `[::1]:5353`。默认使用 UDP，省略端口时使用 53。需要 TCP 时填写 `tcp://127.0.0.1:5353`。
+
+出站 DNS 只接受 IP 地址。DoH 和 DoT 地址请填在 AioDNS 上游设置中。指定的出站 DNS 未返回可用地址时，Netch 会尝试系统 DNS。
+
 ## 4. 创建场景
 
 在「场景」页面新建场景：

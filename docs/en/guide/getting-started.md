@@ -31,6 +31,12 @@ Existing subscriptions with a blank User-Agent follow the global default. Each s
 <img class="subscription-preview light-only" src="/subscription-ua-en.png" alt="Subscription editor preview with User-Agent set to follow the global Chrome preset" />
 <img class="subscription-preview dark-only" src="/subscription-ua-en-dark.png" alt="Subscription editor preview with User-Agent set to follow the global Chrome preset" />
 
+### Outbound DNS {#outbound-dns}
+
+In **Settings → Network → DNS**, Outbound DNS resolves node hostnames and directly connected AioDNS upstreams. If your local resolver uses a custom port, enter `127.0.0.1:5353` or `[::1]:5353`. The default transport is UDP and the default port is 53. For TCP, enter `tcp://127.0.0.1:5353`.
+
+Outbound DNS requires an IP address. Configure DoH and DoT in the AioDNS upstream settings. If the outbound resolver returns no usable addresses, Netch tries system DNS.
+
 ## 4. Create a scene
 
 Create a scene on the **Scenes** page:
