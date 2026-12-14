@@ -9,6 +9,10 @@ Netch provides four modes. Process mode is the usual choice for PC games, TUN co
 | **Share** | `pcap2socks` packet capture forwarding | Consoles (PS / Xbox / Switch) and LAN devices | Npcap and VC++ x64 |
 | **Web Proxy** | Local mixed port + WinINet / PAC system proxy | Browsers and daily web traffic, no driver or UDP requirement | None |
 
+## Application rules
+
+After updating the mode rules in the development build, select **ChatGPT / Codex** in a scene to proxy both apps. Loopback traffic stays local by default. Select **Unity Hub** to include the Unity Editor, licensing client and Package Manager. Existing scenes can keep their original Unity rules.
+
 ## Combining modes
 
 A scene can select multiple **Process** targets and run **Web Proxy** or **Share** alongside them.
