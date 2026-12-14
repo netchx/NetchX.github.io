@@ -16,7 +16,11 @@ On first launch, Windows may ask for administrator permission or prompt you to i
 
 Open the **Nodes** page and import a subscription, a share link from the clipboard, or add a node manually.
 
-Netch accepts Clash YAML, common proxy URIs and QR codes. If it skips nodes, the subscription card shows how many and why. If parsing fails for every node, Netch keeps the existing list. A partial update replaces the group with the nodes that imported successfully.
+Choose **Import → Import from file** to open `.yaml`, `.yml`, `.txt`, `.json` and WireGuard `.conf` files. You can also paste share links, Base64 lists and configuration text. [Supported subscription formats](./protocols.md#subscription-formats) include Clash, Shadowsocks SIP008, sing-box and Xray.
+
+The setup wizard uses the provider’s suggested name and update interval for a new subscription. Later updates preserve your choices. If the provider supplies a subscription page, the card shows its domain. Click **Subscription page** to open it.
+
+If Netch skips nodes, the subscription card shows how many and why. If parsing fails for every node, Netch keeps the existing list. A partial update replaces the group with the nodes that imported successfully.
 
 <img class="guide-preview light-only" src="/subscription-result-en.png" alt="Example subscription update with three skipped nodes, two with invalid values and one with missing fields" />
 <img class="guide-preview dark-only" src="/subscription-result-en-dark.png" alt="Example subscription update with three skipped nodes, two with invalid values and one with missing fields" />

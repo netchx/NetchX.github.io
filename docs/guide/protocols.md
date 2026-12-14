@@ -25,9 +25,19 @@ Netch 内置支持 19 种代理协议，并支持 External CLI 外部节点与�
 
 核心文件位于 `bin/`。更新核心时，应用内更新会保留比发行包更新的本地内核。
 
-## 订阅参数
+## 订阅格式和参数 {#subscription-formats}
 
-导入 Clash YAML 时，Netch 会读取合并键（`<<`）和别名，保留节点指定的 UDP 开关、TCP Fast Open、Multipath TCP、WebSocket 请求头和早期数据。
+| 来源 | 导入范围 |
+| --- | --- |
+| 分享链接 | 明文、整份或逐行 Base64、混合列表、HTML 转义的查询参数 |
+| Clash / Mihomo | 顶层 `proxies`、内联 `proxy-providers` 的 `payload`，包括 YAML 合并键 |
+| Shadowsocks | SIP008、JSON 节点数组、SS 分享链接和 SSD |
+| sing-box / Xray | 从 JSON 配置、配置数组、单个出站或出站数组中提取可独立运行的节点，也读取 sing-box `endpoints` |
+| WireGuard / AmneziaWG | 单个对端的 `.conf`、分享链接和兼容的配置项。保留可映射的允许地址、保活间隔、预共享密钥和节点 DNS |
+
+导入配置时只提取节点。Netch 不应用原配置的全局 DNS、路由或入站，不执行系统脚本，也不加载远程提供者或外部文件。依赖前置代理、多对端或当前核心无法保留的参数时，相应节点会被跳过。
+
+Netch 会保留节点指定的 UDP 开关、TCP Fast Open、Multipath TCP、WebSocket 请求头和早期数据。导入还支持 SS 分离式插件参数、TUIC 心跳与 UDP over Stream、Hysteria2 Gecko 包长及 AnyTLS 空闲时长。
 
 VMess 的 mKCP 参数以节点设置为先，未指定的项沿用全局设置。设置页的读写缓冲区以 MiB 为单位，Clash YAML 的 `read-buffer` 和 `write-buffer` 以字节为单位。
 

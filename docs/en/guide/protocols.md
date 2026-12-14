@@ -25,9 +25,19 @@ Mihomo is the default. Netch selects sing-box or Xray-core based on the protocol
 
 Cores live in `bin/`. In-app updates preserve a local core that is newer than the bundled version.
 
-## Subscription settings
+## Subscription formats and settings {#subscription-formats}
 
-Netch reads Clash YAML merge keys (`<<`) and aliases. It keeps per-node UDP, TCP Fast Open, Multipath TCP, WebSocket headers and early data settings.
+| Source | What Netch imports |
+| --- | --- |
+| Share links | Plain text, whole or per-line Base64, mixed lists and HTML-escaped query separators |
+| Clash / Mihomo | Top-level `proxies` and the `payload` of inline `proxy-providers`, including YAML merge keys |
+| Shadowsocks | SIP008, JSON server arrays, SS share links and SSD |
+| sing-box / Xray | Standalone nodes from JSON configurations, configuration arrays, individual outbounds or outbound arrays, including sing-box `endpoints` |
+| WireGuard / AmneziaWG | Single-peer `.conf` files, share links and compatible settings. Supported allowed IPs, keepalive, preshared keys and peer DNS are preserved |
+
+Netch extracts nodes only. It does not apply global DNS, routing or inbound settings, execute system scripts, fetch remote providers or load external files. It skips nodes that depend on a proxy chain, multiple peers or settings the selected core cannot preserve.
+
+Netch keeps per-node UDP, TCP Fast Open, Multipath TCP, WebSocket headers and early data settings. It also reads separate Shadowsocks plugin options, TUIC heartbeats and UDP over Stream, Hysteria2 Gecko packet sizes and AnyTLS idle durations.
 
 VMess nodes use their own mKCP values and inherit any unspecified values from the global settings. The read and write buffers in Settings use MiB. In Clash YAML, `read-buffer` and `write-buffer` use bytes.
 

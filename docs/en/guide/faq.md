@@ -10,7 +10,9 @@ Windows 10 1809+ and Windows 11 x64. ARM64 devices cannot load the bundled x64 d
 
 ## Why does the same subscription work in another client but show no nodes in Netch?
 
-If only some nodes are missing, select the subscription on the **Nodes** page to see why. Search for `Skipped` in `logging/application.log` to locate the affected share link line or YAML node by number and check the protocol and field. Keep your subscription URL, passwords and keys private.
+If only some nodes are missing, select the subscription on the **Nodes** page to see why. Search for `Skipped` in `logging/application.log` to find the share link line number or YAML or JSON entry number, along with the protocol and field. Keep your subscription URL, passwords and keys private.
+
+If the file only lists remote `proxy-providers`, add the provider’s node list URL as a separate subscription. Web pages and sign-in links cannot serve as nodes. Anonymous HTTP and HTTPS proxies in subscription text need an explicit port, such as `https://proxy.example:443`.
 
 Some providers return different formats depending on the [User-Agent](./getting-started.md#subscription-user-agent). Edit the subscription on the **Nodes** page and choose a preset or enter the value your provider recommends, such as `clash-verge/v2.5.10` or `v2rayN/7.25.6`. Save and refresh the subscription.
 

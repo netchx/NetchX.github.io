@@ -16,7 +16,11 @@
 
 打开「节点」页面，导入订阅链接、剪贴板中的分享链接，或手动添加节点。
 
-支持 Clash YAML、常见代理 URI 与二维码导入。部分节点无法导入时，订阅卡片会显示跳过的数量和原因。全部解析失败时，已有节点会保留。部分成功时，分组会更新为本次成功导入的节点。
+选择「导入 → 从文件导入」可打开 `.yaml`、`.yml`、`.txt`、`.json` 和 WireGuard `.conf` 文件。也可从剪贴板导入分享链接、Base64 列表和配置文本。支持的[订阅格式和参数](./protocols.md#subscription-formats)包括 Clash、Shadowsocks SIP008、sing-box 和 Xray。
+
+首次向导会采用服务商提供的订阅名称和建议更新间隔。更新已有订阅时，Netch 保留你的名称和间隔。服务商提供详情页时，订阅卡片会显示「订阅详情」和网站域名，点击后打开。
+
+部分节点无法导入时，订阅卡片会显示跳过的数量和原因。全部解析失败时，已有节点会保留。部分成功时，分组会更新为本次成功导入的节点。
 
 <img class="guide-preview light-only" src="/subscription-result.png" alt="订阅更新示意，跳过 3 个节点，其中 2 个参数有误、1 个缺少参数" />
 <img class="guide-preview dark-only" src="/subscription-result-dark.png" alt="订阅更新示意，跳过 3 个节点，其中 2 个参数有误、1 个缺少参数" />

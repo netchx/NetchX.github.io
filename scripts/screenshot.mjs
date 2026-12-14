@@ -80,12 +80,14 @@ async function captureImportResult(browser) {
       section { color: light-dark(#616161, #c5c5c5) }
       strong { color: light-dark(#1b1b1b, white); font-size: 15px; font-weight: 600 }
       aside { color: light-dark(#915400, #ffce76) }
+      .subscription-page { color: light-dark(#005fb8, #60cdff); padding: 2px 0 }
       nav { white-space: nowrap }
       button { font: inherit; color: inherit; padding: 5px 9px; background: light-dark(white, #ffffff0e); border: 1px solid var(--line); border-radius: 5px }
       span { border-left: 1px solid var(--line); padding-left: 8px; margin-left: 8px }
     </style><main>
       <section><strong>Office</strong><div>https://sub.example.com/...</div>
         <div>${en ? 'Updates every 6 h' : '每 6 小时更新'}</div>
+        <div class="subscription-page">${en ? 'Subscription page' : '订阅详情'} · panel.example.com</div>
         <aside>${en ? 'Skipped 3 (invalid values 2, missing fields 1).' : '跳过 3 个（参数有误 2、缺少参数 1）。'}</aside>
       </section>
       <nav><button>⟳　${en ? 'Update' : '更新'}<span>⌄</span></button>　···</nav>
