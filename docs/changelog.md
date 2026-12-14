@@ -2,6 +2,15 @@
 
 完整版本与校验信息见 [GitHub Releases](https://github.com/NetchX/Netch/releases)。
 
+## 2.1.6
+
+- 订阅支持全局默认、常用和单独指定的 User-Agent。首次向导会在保存成功后再替换节点，写入失败时保留原配置。
+- 出站 DNS 支持自定义端口及 UDP、TCP。修复直连 SOCKS5 的 NAT 和连通性测试使用错误 DNS 的问题。
+- TUN 模式按代理实际连接的 IP 设置绕行路由。使用 Xray 的 XHTTP 节点在 Host 留空时继续沿用 SNI。
+- 优化大批量模式规则的加载和编辑，自动去除重复项。新增 ChatGPT / Codex 进程规则，扩展 Unity Hub 规则以覆盖授权客户端和 Package Manager。
+- 卸载 NetFilter 驱动前先停止服务，确认注销成功后再删除驱动文件。加强应用更新包解压时的路径检查。
+- 更新 Mihomo 至 `1.19.35`、sing-box 至 `1.14.9`，刷新 PAC 规则并补齐直连列表。
+
 ## 2.1.5
 
 - 修复打开核心设置页面时意外开启全局 Mux 的问题，并保留订阅更新时的节点 Mux 设置。

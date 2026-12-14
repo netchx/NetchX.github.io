@@ -2,6 +2,15 @@
 
 See [GitHub Releases](https://github.com/NetchX/Netch/releases) for every version and checksum.
 
+## 2.1.6
+
+- Set a default User-Agent for subscriptions, save favorites or override it per subscription. The setup wizard now replaces nodes only after saving succeeds.
+- Outbound DNS now supports custom ports over UDP and TCP. Fixed NAT and connectivity tests using the wrong resolver for direct SOCKS5 connections.
+- TUN mode now bypasses the IP used to connect to the proxy. Xray XHTTP nodes continue to use the SNI name when Host is blank.
+- Improved loading and bulk editing of large rule lists and removed duplicates. Added ChatGPT / Codex process rules and extended Unity Hub rules to cover the licensing client and Package Manager.
+- Driver removal now stops the NetFilter service and verifies that it was unregistered before deleting the driver file. Improved path checks when extracting app updates.
+- Updated Mihomo to `1.19.35` and sing-box to `1.14.9`. Refreshed the PAC rules and included the direct domain list.
+
 ## 2.1.5
 
 - Fixed global Mux being enabled when opening core settings, and preserved per-node Mux settings during subscription updates.

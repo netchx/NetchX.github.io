@@ -11,7 +11,7 @@ Netch provides four modes. Process mode is the usual choice for PC games, TUN co
 
 ## Application rules
 
-After updating the mode rules in the development build, select **ChatGPT / Codex** in a scene to proxy both apps. Loopback traffic stays local by default. Select **Unity Hub** to include the Unity Editor, licensing client and Package Manager. Existing scenes can keep their original Unity rules.
+After updating the mode rules, select **ChatGPT / Codex** in a scene to proxy both apps. Loopback traffic stays local by default. Select **Unity Hub** to include the Unity Editor, licensing client and Package Manager. Existing scenes can keep their original Unity rules.
 
 ## Combining modes
 

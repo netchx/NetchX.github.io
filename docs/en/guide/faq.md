@@ -10,7 +10,7 @@ Windows 10 1809+ and Windows 11 x64. ARM64 devices cannot load the bundled x64 d
 
 ## Why does the same subscription work in another client but show no nodes in Netch?
 
-Some providers return different formats depending on the [User-Agent](./getting-started.md#subscription-user-agent). Edit the subscription on the **Nodes** page and enter the value your provider recommends, such as `clash-verge/v2.5.10` or `v2rayN/7.25.6`. Development builds also let you select a preset. Save and refresh the subscription.
+Some providers return different formats depending on the [User-Agent](./getting-started.md#subscription-user-agent). Edit the subscription on the **Nodes** page and choose a preset or enter the value your provider recommends, such as `clash-verge/v2.5.10` or `v2rayN/7.25.6`. Save and refresh the subscription.
 
 ## Process mode fails to start. What should I check?
 

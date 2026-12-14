@@ -1,6 +1,6 @@
 # Download Netch
 
-Latest version: `2.1.5`
+Latest version: `2.1.6`
 
 [Download from GitHub Releases](https://github.com/NetchX/Netch/releases/latest)
 

@@ -20,9 +20,7 @@ Clash YAML, common proxy URIs and QR codes are supported. The node list refreshe
 
 ### Subscription User-Agent {#subscription-user-agent}
 
-In **2.1.5**, edit the subscription on the **Nodes** page, enter the User-Agent your provider recommends, then save and refresh the subscription.
-
-**Development builds** use Chrome’s User-Agent by default when fetching subscriptions. Go to **Settings → Network → Subscription User-Agent** to change the global default or add, edit and remove favorites. This setting only changes the `User-Agent` header on subscription requests. Other downloads are unaffected.
+Netch uses Chrome’s User-Agent by default when fetching subscriptions. Go to **Settings → Network → Subscription User-Agent** to change the global default or add, edit and remove favorites. This setting only changes the `User-Agent` header on subscription requests. Other downloads are unaffected.
 
 In the setup wizard or when adding or editing a subscription on the **Nodes** page, you can follow the global default, choose a preset or favorite, or enter a custom value. The subscription editor also lets you name a custom value and save it as a favorite.
 

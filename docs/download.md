@@ -1,6 +1,6 @@
 # 下载 Netch
 
-最新版本：`2.1.5`
+最新版本：`2.1.6`
 
 [前往 GitHub Releases 下载](https://github.com/NetchX/Netch/releases/latest)
 

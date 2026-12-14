@@ -10,7 +10,7 @@
 
 ## 为什么同一个订阅链接在其他客户端能导入，Netch 却找不到节点？
 
-部分服务会根据 [User-Agent](./getting-started.md#subscription-user-agent) 返回不同格式的内容。在「节点」页编辑这条订阅，按服务商建议填写 User-Agent，例如 `clash-verge/v2.5.10` 或 `v2rayN/7.25.6`。开发版也可以直接选择预设。保存后更新这条订阅即可。
+部分服务会根据 [User-Agent](./getting-started.md#subscription-user-agent) 返回不同格式的内容。在「节点」页编辑这条订阅，按服务商建议选择预设或填写自定义 User-Agent，例如 `clash-verge/v2.5.10` 或 `v2rayN/7.25.6`。保存后更新这条订阅即可。
 
 ## 进程模式启动失败怎么办？
 

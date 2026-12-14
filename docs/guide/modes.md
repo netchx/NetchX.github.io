@@ -11,7 +11,7 @@ Netch 提供四种工作模式。进程模式适合 PC 游戏，TUN 模式覆盖
 
 ## 应用进程规则
 
-更新开发版的模式规则后，在场景中选择 **ChatGPT / Codex** 可代理这两个应用，默认不处理本地回环连接。使用 Unity 时，选择 **Unity Hub** 可同时覆盖编辑器、授权客户端和 Package Manager。已有场景可以继续使用原来的 Unity 规则。
+更新模式规则后，在场景中选择 **ChatGPT / Codex** 可代理这两个应用，默认不处理本地回环连接。使用 Unity 时，选择 **Unity Hub** 可同时覆盖编辑器、授权客户端和 Package Manager。已有场景可以继续使用原来的 Unity 规则。
 
 ## 组合方式
 
