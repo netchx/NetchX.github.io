@@ -42,3 +42,10 @@ Netch 会保留节点指定的 UDP 开关、TCP Fast Open、Multipath TCP、WebS
 VMess 的 mKCP 参数以节点设置为先，未指定的项沿用全局设置。设置页的读写缓冲区以 MiB 为单位，Clash YAML 的 `read-buffer` 和 `write-buffer` 以字节为单位。
 
 VLESS 和 VMess 支持自定义 ID 和 UDP 封装设置。证书 SHA-256 指纹与客户端 TLS 指纹分别处理。若所选内核无法保留指定的证书指纹或 ECH 设置，Netch 会跳过该节点并提示原因。
+
+### 证书校验与节点分享
+
+- TUIC 可以关闭 SNI 并继续校验证书。导入 sing-box 配置时，若未指定 `server_name`，Netch 使用服务器地址校验证书，保留独立的 WebSocket `Host` 请求头。
+- VMess 分享链接中的 `insecure` 和 `allowInsecure` 都能控制证书校验。显式设为 `false` 会覆盖全局的跳过校验设置。
+- WireGuard 和 AmneziaWG 分享链接显式设置 `remote-dns-resolve=false` 时，即使链接含有 DNS 地址，也会关闭远端解析。
+- 如果 SOCKS5 用户名含有冒号，Netch 会生成 `Netch://` 链接以保留完整凭据。请仅与可信的 Netch 用户分享。

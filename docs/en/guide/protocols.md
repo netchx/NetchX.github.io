@@ -42,3 +42,10 @@ Netch keeps per-node UDP, TCP Fast Open, Multipath TCP, WebSocket headers and ea
 VMess nodes use their own mKCP values and inherit any unspecified values from the global settings. The read and write buffers in Settings use MiB. In Clash YAML, `read-buffer` and `write-buffer` use bytes.
 
 VLESS and VMess support custom IDs and UDP packet encoding. Netch handles SHA-256 certificate pins separately from TLS client fingerprints. If the selected core cannot preserve a requested certificate pin or ECH setting, Netch skips the node and shows the reason.
+
+### Certificate checks and node sharing
+
+- TUIC can verify certificates with SNI disabled. When a sing-box configuration omits `server_name`, Netch uses the server address for certificate checks and keeps the WebSocket `Host` header separate.
+- VMess share links accept both `insecure` and `allowInsecure`. Setting either to `false` enables certificate checks even when the global setting skips them.
+- WireGuard and AmneziaWG share links with `remote-dns-resolve=false` keep remote DNS resolution off even if the link includes DNS addresses.
+- When a SOCKS5 username contains a colon, Netch generates a `Netch://` link to keep the credentials intact. Share it only with trusted Netch users.
