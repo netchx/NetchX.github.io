@@ -18,6 +18,17 @@
 
 支持 Clash YAML、常见代理 URI 与二维码导入。订阅更新后，节点列表会按当前配置刷新。
 
+### 节点测速 {#node-latency}
+
+点击「测速」主按钮，按按钮上显示的方式测试当前列表。分组和搜索筛选都会生效。要更改默认测速方式，请前往「设置 → 网络 → 测速方式 · STUN」。右键测速、批量测速和自动测速也使用这个默认值。
+
+点击按钮右侧的箭头，选择「当前列表」或「全部节点」，再点一种方式即可立即测速。范围和方式仅本次生效。测速期间点击「停止测速」，未完成的节点会恢复上次结果。
+
+<img class="guide-preview light-only" src="/node-test.png" alt="节点测速菜单，当前列表 5 个节点，全部 8 个节点，默认使用智能混合" />
+<img class="guide-preview dark-only" src="/node-test-dark.png" alt="节点测速菜单，当前列表 5 个节点，全部 8 个节点，默认使用智能混合" />
+
+测速结果以毫秒显示。智能混合会对适用的节点先做 TCP 预检。若缺少代理核心而采用了预检结果，测速方式列会显示 TCPing。窗口较窄时，将鼠标悬停在延迟值上即可查看测速方式。
+
 ### 订阅 User-Agent {#subscription-user-agent}
 
 Netch 默认使用 Chrome 的 User-Agent 下载订阅。在「设置 → 网络 → 订阅 User-Agent」中，可以更改全局默认值，也可以添加、编辑或删除常用项。此设置只影响订阅请求的 `User-Agent`，不影响其他下载。
@@ -26,8 +37,8 @@ Netch 默认使用 Chrome 的 User-Agent 下载订阅。在「设置 → 网络 
 
 已有订阅的 User-Agent 留空时，会跟随全局默认。单独选择或手填的值会保留，修改全局默认或编辑、删除常用项都不会覆盖它。
 
-<img class="subscription-preview light-only" src="/subscription-ua.png" alt="订阅编辑示意图，User-Agent 跟随全局默认的 Chrome 预设" />
-<img class="subscription-preview dark-only" src="/subscription-ua-dark.png" alt="订阅编辑示意图，User-Agent 跟随全局默认的 Chrome 预设" />
+<img class="guide-preview light-only" src="/subscription-ua.png" alt="订阅编辑示意图，User-Agent 跟随全局默认的 Chrome 预设" />
+<img class="guide-preview dark-only" src="/subscription-ua-dark.png" alt="订阅编辑示意图，User-Agent 跟随全局默认的 Chrome 预设" />
 
 ### 出站 DNS {#outbound-dns}
 

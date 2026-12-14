@@ -18,6 +18,17 @@ Open the **Nodes** page and import a subscription, a share link from the clipboa
 
 Clash YAML, common proxy URIs and QR codes are supported. The node list refreshes after a subscription update.
 
+### Node latency {#node-latency}
+
+Click **Test** to check the current list using the method shown on the button. Group and search filters apply. Set the default method under **Settings → Network → Latency test · STUN**. Context menu actions, batch tests and automatic tests use the same default.
+
+For a one-time test, click the arrow next to **Test**, choose **Current list** or **All nodes**, then click a method to start. This keeps your default unchanged. Click **Stop testing** to restore previous results for unfinished nodes.
+
+<img class="guide-preview light-only" src="/node-test-en.png" alt="Test menu with five visible nodes, eight in total and Smart hybrid as the default" />
+<img class="guide-preview dark-only" src="/node-test-en-dark.png" alt="Test menu with five visible nodes, eight in total and Smart hybrid as the default" />
+
+Results show latency in milliseconds. Smart hybrid runs a TCP check first for supported nodes. If the proxy core is missing and Netch uses the TCP result, the **Test method** column shows TCPing. In narrow windows, hover over the latency value to see the method.
+
 ### Subscription User-Agent {#subscription-user-agent}
 
 Netch uses Chrome’s User-Agent by default when fetching subscriptions. Go to **Settings → Network → Subscription User-Agent** to change the global default or add, edit and remove favorites. This setting only changes the `User-Agent` header on subscription requests. Other downloads are unaffected.
@@ -26,8 +37,8 @@ In the setup wizard or when adding or editing a subscription on the **Nodes** pa
 
 Existing subscriptions with a blank User-Agent follow the global default. Each subscription keeps any value you selected or entered, even after you change the default, edit a favorite or remove it.
 
-<img class="subscription-preview light-only" src="/subscription-ua-en.png" alt="Subscription editor preview with User-Agent set to follow the global Chrome preset" />
-<img class="subscription-preview dark-only" src="/subscription-ua-en-dark.png" alt="Subscription editor preview with User-Agent set to follow the global Chrome preset" />
+<img class="guide-preview light-only" src="/subscription-ua-en.png" alt="Subscription editor preview with User-Agent set to follow the global Chrome preset" />
+<img class="guide-preview dark-only" src="/subscription-ua-en-dark.png" alt="Subscription editor preview with User-Agent set to follow the global Chrome preset" />
 
 ### Outbound DNS {#outbound-dns}
 
