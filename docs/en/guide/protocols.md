@@ -24,3 +24,11 @@ Netch supports 19 proxy protocols, plus External CLI nodes and per-protocol cust
 Mihomo is the default. Netch selects sing-box or Xray-core based on the protocol and transport, and can bind a custom core to a protocol in Settings.
 
 Cores live in `bin/`. In-app updates preserve a local core that is newer than the bundled version.
+
+## Subscription settings
+
+Netch reads Clash YAML merge keys (`<<`) and aliases. It keeps per-node UDP, TCP Fast Open, Multipath TCP, WebSocket headers and early data settings.
+
+VMess nodes use their own mKCP values and inherit any unspecified values from the global settings. The read and write buffers in Settings use MiB. In Clash YAML, `read-buffer` and `write-buffer` use bytes.
+
+VLESS and VMess support custom IDs and UDP packet encoding. Netch handles SHA-256 certificate pins separately from TLS client fingerprints. If the selected core cannot preserve a requested certificate pin or ECH setting, Netch skips the node and shows the reason.

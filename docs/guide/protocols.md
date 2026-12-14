@@ -24,3 +24,11 @@ Netch 内置支持 19 种代理协议，并支持 External CLI 外部节点与�
 默认使用 Mihomo。Netch 会按协议与传输特性调度 sing-box 或 Xray-core；也可以在设置中为单个协议指定自定义核心。
 
 核心文件位于 `bin/`。更新核心时，应用内更新会保留比发行包更新的本地内核。
+
+## 订阅参数
+
+导入 Clash YAML 时，Netch 会读取合并键（`<<`）和别名，保留节点指定的 UDP 开关、TCP Fast Open、Multipath TCP、WebSocket 请求头和早期数据。
+
+VMess 的 mKCP 参数以节点设置为先，未指定的项沿用全局设置。设置页的读写缓冲区以 MiB 为单位，Clash YAML 的 `read-buffer` 和 `write-buffer` 以字节为单位。
+
+VLESS 和 VMess 支持自定义 ID 和 UDP 封装设置。证书 SHA-256 指纹与客户端 TLS 指纹分别处理。若所选内核无法保留指定的证书指纹或 ECH 设置，Netch 会跳过该节点并提示原因。

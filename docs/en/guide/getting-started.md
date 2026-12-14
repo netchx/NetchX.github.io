@@ -16,7 +16,10 @@ On first launch, Windows may ask for administrator permission or prompt you to i
 
 Open the **Nodes** page and import a subscription, a share link from the clipboard, or add a node manually.
 
-Clash YAML, common proxy URIs and QR codes are supported. The node list refreshes after a subscription update.
+Netch accepts Clash YAML, common proxy URIs and QR codes. If it skips nodes, the subscription card shows how many and why. If parsing fails for every node, Netch keeps the existing list. A partial update replaces the group with the nodes that imported successfully.
+
+<img class="guide-preview light-only" src="/subscription-result-en.png" alt="Example subscription update with three skipped nodes, two with invalid values and one with missing fields" />
+<img class="guide-preview dark-only" src="/subscription-result-en-dark.png" alt="Example subscription update with three skipped nodes, two with invalid values and one with missing fields" />
 
 ### Node latency {#node-latency}
 

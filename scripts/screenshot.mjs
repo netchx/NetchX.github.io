@@ -70,6 +70,37 @@ async function captureSubscriptionPreview(browser) {
   await page.close()
 }
 
+async function captureImportResult(browser) {
+  const page = await browser.newPage({ offline: true, deviceScaleFactor: 2 })
+  for (const en of [false, true]) {
+    await page.setContent(`<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
+      :root { color-scheme: light dark; --line: light-dark(#dedede, #ffffff22) }
+      body { margin: 0; color: light-dark(#1b1b1b, white); font: 13px/1.55 "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif }
+      main { width: 530px; border: 1px solid var(--line); border-radius: 8px; background: light-dark(#fafafa, #2b2b2b); padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 14px }
+      section { color: light-dark(#616161, #c5c5c5) }
+      strong { color: light-dark(#1b1b1b, white); font-size: 15px; font-weight: 600 }
+      aside { color: light-dark(#915400, #ffce76) }
+      nav { white-space: nowrap }
+      button { font: inherit; color: inherit; padding: 5px 9px; background: light-dark(white, #ffffff0e); border: 1px solid var(--line); border-radius: 5px }
+      span { border-left: 1px solid var(--line); padding-left: 8px; margin-left: 8px }
+    </style><main>
+      <section><strong>Office</strong><div>https://sub.example.com/...</div>
+        <div>${en ? 'Updates every 6 h' : '每 6 小时更新'}</div>
+        <aside>${en ? 'Skipped 3 (invalid values 2, missing fields 1).' : '跳过 3 个（参数有误 2、缺少参数 1）。'}</aside>
+      </section>
+      <nav><button>⟳　${en ? 'Update' : '更新'}<span>⌄</span></button>　···</nav>
+    </main></html>`)
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme })
+      await page.locator('main').screenshot({
+        path: path.join(root, 'docs', 'public', `subscription-result${en ? '-en' : ''}${colorScheme === 'dark' ? '-dark' : ''}.png`),
+        omitBackground: true
+      })
+    }
+  }
+  await page.close()
+}
+
 async function captureAppPreview(browser) {
   if (!existsSync(mockupPath)) {
     throw new Error(`WinUI mockup not found: ${mockupPath}`)
@@ -306,10 +337,12 @@ async function captureSitePreviews(browser) {
 }
 
 const subscriptionOnly = process.argv.includes('--subscription-only')
+const importOnly = process.argv.includes('--import-only')
 const browser = await chromium.launch({ headless: true, channel: 'msedge' })
 try {
-  await captureSubscriptionPreview(browser)
-  if (!subscriptionOnly) {
+  if (!importOnly) await captureSubscriptionPreview(browser)
+  if (!subscriptionOnly) await captureImportResult(browser)
+  if (!subscriptionOnly && !importOnly) {
     await captureAppPreview(browser)
     await captureSitePreviews(browser)
   }
@@ -317,4 +350,4 @@ try {
   await browser.close()
 }
 
-console.log(`Preview images written to ${subscriptionOnly ? path.join(root, 'docs', 'public') : previewDir}`)
+console.log(`Preview images written to ${subscriptionOnly || importOnly ? path.join(root, 'docs', 'public') : previewDir}`)
