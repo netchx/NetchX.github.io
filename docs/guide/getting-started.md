@@ -34,7 +34,9 @@
 <img class="guide-preview light-only" src="/node-test.png" alt="节点测速菜单，当前列表 5 个节点，全部 8 个节点，默认使用智能混合" />
 <img class="guide-preview dark-only" src="/node-test-dark.png" alt="节点测速菜单，当前列表 5 个节点，全部 8 个节点，默认使用智能混合" />
 
-测速结果以毫秒显示。智能混合会对适用的节点先做 TCP 预检。若缺少代理核心而采用了预检结果，测速方式列会显示 TCPing。窗口较窄时，将鼠标悬停在延迟值上即可查看测速方式。
+测速结果以毫秒显示。TCPing、ICMPing 和智能混合的 TCP 预检在首选 IP 失败后，会尝试该节点自己的备用 IP。
+
+智能混合会对适用的节点先做 TCP 预检。若缺少代理核心而采用了预检结果，测速方式列会显示 TCPing。窗口较窄时，将鼠标悬停在延迟值上即可查看测速方式。
 
 ### 订阅 User-Agent {#subscription-user-agent}
 

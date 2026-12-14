@@ -6,10 +6,11 @@ Netch supports 19 proxy protocols, plus External CLI nodes and per-protocol cust
 | --- | :---: | --- | --- |
 | VLESS / VMess / Trojan | ✅ | Mihomo | Xray-core (XHTTP) · sing-box |
 | Shadowsocks | ✅ UoT | Mihomo | Xray-core (XHTTP) · sing-box |
-| ShadowsocksR | ✅ | Mihomo | — |
+| ShadowsocksR | ✅ | Mihomo | Other cipher, protocol or obfuscation combinations require a compatible custom core |
 | ShadowTLS | ⚠️ UoT | Mihomo | sing-box (v1 / custom PEM) |
 | Hysteria2 / TUIC / AnyTLS | ✅ | Mihomo | sing-box |
-| TrustTunnel / Mieru / ShadowQUIC | ✅ | Mihomo | — |
+| TrustTunnel / ShadowQUIC | ✅ | Mihomo | — |
+| Mieru | ✅ | Mihomo | [Port pairs and MTU](#mieru) |
 | WireGuard / AmneziaWG | ✅ | Mihomo | sing-box (WireGuard multiple addresses) |
 | NaiveProxy | ❌ | sing-box | Bundled with `libcronet.dll` |
 | MASQUE | ✅ | sing-box | Update sing-box to `>= 1.15.0-alpha.7` in Downloads |
@@ -29,9 +30,10 @@ Cores live in `bin/`. In-app updates preserve a local core that is newer than th
 
 | Source | What Netch imports |
 | --- | --- |
-| Share links | Plain text, whole or per-line Base64, mixed lists and HTML-escaped query separators |
+| Share links | Plain text, whole or per-line Base64, mixed lists and HTML-escaped query separators. A Base64 document can wrap across lines and have separate comments before or after it |
 | Clash / Mihomo | Top-level `proxies` and the `payload` of inline `proxy-providers`, including YAML merge keys |
 | Shadowsocks | SIP008, JSON server arrays, SS share links and SSD |
+| Mieru | Full `mieru://` profiles and simple `mierus://` links |
 | sing-box / Xray | Standalone nodes from JSON configurations, configuration arrays, individual outbounds or outbound arrays, including sing-box `endpoints` |
 | WireGuard / AmneziaWG | Single-peer `.conf` files, share links and compatible settings. Supported allowed IPs, keepalive, preshared keys and peer DNS are preserved |
 
@@ -48,8 +50,23 @@ VLESS and VMess support custom IDs and UDP packet encoding. Netch handles SHA-25
 - VLESS links can encode `host:port` together in Base64. Enclose IPv6 addresses in brackets, as in `[2001:db8::1]:443`.
 - VMess QR code JSON accepts an array for `alpn` and an object for XHTTP `extra`. The packet encoding field can be `packet-encoding`, `packet_encoding` or `packetEncoding`.
 - For sing-box SSH nodes, the username defaults to `root` and the port defaults to `22` when omitted.
+- HTTP, HTTPS and MASQUE support custom headers. Enter one header per line in the node editor. Netch preserves semicolons and vertical bars in `Cookie` values.
+- Hysteria2 Gecko packet sizes default to 512–1200 bytes with an upper limit of 2048 bytes. If you specify both a hop interval range and `hop-interval-max`, their maximum values must match.
 
-### Mihomo transport settings
+### Mieru port pairs and MTU {#mieru}
+
+One link can import multiple nodes. For each server, Netch pairs a port or port range with a transport protocol. Simple links need the same number of `port` and `protocol` entries, paired in order. For example, `port=443&port=2010-2020&protocol=TCP&protocol=UDP` creates one node for TCP 443 and another for UDP 2010–2020.
+
+Full links import server profiles only. Your local listeners, proxy and routing settings stay unchanged. Sharing a node creates a simple link with its profile name. Netch skips profiles that require an upstream proxy or supply only a password hash.
+
+TCP ignores MTU. For UDP with the bundled Mihomo core, leave MTU blank or enter the default `1400`. Other values require a compatible custom command-line core with `{mtu}` in its launch arguments or config file template. Netch skips the node if a template condition prevents the placeholder from taking effect.
+
+**Mieru settings example** (node editor detail)
+
+<img class="guide-preview light-only" src="/mieru-editor-en.png" alt="Mieru profile Office with UDP transport, ports 2010–2020 and MTU 1400" />
+<img class="guide-preview dark-only" src="/mieru-editor-en-dark.png" alt="Mieru profile Office with UDP transport, ports 2010–2020 and MTU 1400" />
+
+### Mihomo and Xray transport settings {#mihomo-transport-settings}
 
 VLESS and VMess support Clash HTTP camouflage with `network: http` and `http-opts`. In the node editor, set **Transport** to `tcp` and enter `http` in **Header type**. Put `Host` in **Request host** and the first path in **Path / service name**. Enter each additional path on its own line and each header on a separate line in `Name: Value` format.
 
@@ -61,6 +78,8 @@ Mihomo and Xray preserve commas in newly imported paths. For example, `/a,b` is 
 <img class="guide-preview dark-only" src="/http-editor-en-dark.png" alt="Example HTTP camouflage settings with GET, the primary path /api and additional paths /news and /assets" />
 
 - XHTTP accepts `headers`, `no-grpc-header`, `x-padding-bytes` and `reuse-settings` under `xhttp-opts`. Netch keeps the request host and the TLS verification name separate.
+- Xray JSON can specify options directly under `xhttpSettings`. Netch also reads HTTP camouflage settings under `rawSettings.header.request` or `tcpSettings.header.request`.
+- XHTTP's `stream-one` mode does not allow separate `downloadSettings`. In other modes, Netch also checks the transport and TLS fingerprint of a separate download stream. For GET uploads, choose `packet-up`.
 - gRPC supports `grpc-opts.grpc-user-agent`. The Shadowsocks `v2ray-plugin` supports `plugin-opts.headers` in WebSocket mode.
 
 VLESS and VMess can keep `method` in their usual share formats. Netch uses a `Netch://` link to preserve multiple paths, custom headers or other advanced settings.
@@ -68,6 +87,16 @@ VLESS and VMess can keep `method` in their usual share formats. Netch uses a `Ne
 ### Certificate checks and node sharing
 
 - TUIC can verify certificates with SNI disabled. When a sing-box configuration omits `server_name`, Netch uses the server address for certificate checks and keeps the WebSocket `Host` header separate.
+- Xray WebSocket and XHTTP nodes and Mihomo H2 nodes use the server address for certificate checks when no TLS server name is set. The request’s `Host` header stays separate.
+- VLESS and Trojan share links preserve the order of ALPN protocols when using REALITY.
+- For VMess nodes imported from sing-box JSON with TLS enabled, Netch maps omitted or `auto` encryption to `zero` and preserves other explicit settings.
 - VMess share links accept both `insecure` and `allowInsecure`. Setting either to `false` enables certificate checks even when the global setting skips them.
 - WireGuard and AmneziaWG share links with `remote-dns-resolve=false` keep remote DNS resolution off even if the link includes DNS addresses.
 - When a SOCKS5 username contains a colon, Netch generates a `Netch://` link to keep the credentials intact. Share it only with trusted Netch users.
+
+### Core compatibility
+
+- When connecting to public addresses with Xray, Trojan requires TLS or REALITY. VLESS can also use its own encryption. This restriction does not apply to local or private addresses.
+- Netch matches Shadowsocks cipher names for Xray without regard to case. If Xray cannot use the specified cipher or plugin, Netch skips the node.
+- Current Xray versions have removed the legacy H2 and QUIC transports. Leave core selection on automatic when importing those nodes.
+- The ShadowsocksR editor lists options supported by the bundled Mihomo core. For other values such as `table`, `verify_deflate` or `auth_chain_c`, select a compatible custom core before entering them.

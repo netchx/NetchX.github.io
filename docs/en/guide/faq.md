@@ -14,9 +14,19 @@ If only some nodes are missing, select the subscription on the **Nodes** page to
 
 For invalid values, check for port `0` or conflicting values of repeated parameters such as `type` and `path`. Netch supports UDP over TCP (UoT) version 2. If a link explicitly requires version 1, ask the provider for a compatible configuration.
 
+Use `true`, `false`, `1` or `0` for switches such as TrustTunnel’s `health-check` and ShadowQUIC’s `zero-rtt`. If the link uses several names for the same switch, their values must agree.
+
 If the file only lists remote `proxy-providers`, add the provider’s node list URL as a separate subscription. Web pages and sign-in links cannot serve as nodes. Anonymous HTTP and HTTPS proxies in subscription text need an explicit port, such as `https://proxy.example:443`.
 
 Some providers return different formats depending on the [User-Agent](./getting-started.md#subscription-user-agent). Edit the subscription on the **Nodes** page and choose a preset or enter the value your provider recommends, such as `clash-verge/v2.5.10` or `v2rayN/7.25.6`. Save and refresh the subscription.
+
+## Why did nodes disappear after a refresh, or why do I still see the old list?
+
+Netch keeps the old list if the provider returns a partial response (HTTP 206), a web page or a subscription with no usable nodes. Check the subscription URL and expiration date, then refresh again.
+
+If some nodes import successfully, the group updates to contain only those nodes. A damaged SSD entry or an invalid port does not prevent other valid entries from importing.
+
+Nodes in different subscriptions have separate local IDs. If the provider reorders nodes with the same name, Netch uses their connection settings to preserve scene assignments and custom core choices where possible. If there is no unique match, select the node again in the scene.
 
 ## Process mode fails to start. What should I check?
 

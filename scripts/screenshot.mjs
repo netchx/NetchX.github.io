@@ -24,11 +24,28 @@ const mime = {
   '.woff2': 'font/woff2'
 }
 
-// npm run screenshot -- --subscription-only works without the local Scenes mockup.
-async function captureSubscriptionPreview(browser) {
+// Each offline example is rendered in both languages and color schemes.
+async function captureExample(browser, file, render) {
   const page = await browser.newPage({ offline: true, deviceScaleFactor: 2 })
-  for (const en of [false, true]) {
-    await page.setContent(`<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
+  try {
+    for (const en of [false, true]) {
+      await page.setContent(render(en))
+      for (const colorScheme of ['light', 'dark']) {
+        await page.emulateMedia({ colorScheme })
+        const name = `${file}${en ? '-en' : ''}${colorScheme === 'dark' ? '-dark' : ''}.png`
+        await page.locator('main').screenshot({
+          path: path.join(root, 'docs', 'public', name),
+          omitBackground: true
+        })
+      }
+    }
+  } finally {
+    await page.close()
+  }
+}
+
+function subscriptionExample(en) {
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
       :root { color-scheme: light dark; --accent: light-dark(#005fb8, #60cdff); --line: light-dark(#e5e5e5, #ffffff17) }
       body { margin: 0; color: light-dark(#1b1b1b, white); font: 14px "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif }
       main { width: 440px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: light-dark(white, #2b2b2b) }
@@ -58,22 +75,11 @@ async function captureSubscriptionPreview(browser) {
         <span><b>✓</b>${en ? 'Enabled' : '启用'}</span>
       </section>
       <footer><button>${en ? 'Save' : '保存'}</button><button>${en ? 'Cancel' : '取消'}</button></footer>
-    </main></html>`)
-    for (const colorScheme of ['light', 'dark']) {
-      await page.emulateMedia({ colorScheme })
-      await page.locator('main').screenshot({
-        path: path.join(root, 'docs', 'public', `subscription-ua${en ? '-en' : ''}${colorScheme === 'dark' ? '-dark' : ''}.png`),
-        omitBackground: true
-      })
-    }
-  }
-  await page.close()
+    </main></html>`
 }
 
-async function captureImportResult(browser) {
-  const page = await browser.newPage({ offline: true, deviceScaleFactor: 2 })
-  for (const en of [false, true]) {
-    await page.setContent(`<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
+function importExample(en) {
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
       :root { color-scheme: light dark; --line: light-dark(#dedede, #ffffff22) }
       body { margin: 0; color: light-dark(#1b1b1b, white); font: 13px/1.55 "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif }
       main { width: 530px; border: 1px solid var(--line); border-radius: 8px; background: light-dark(#fafafa, #2b2b2b); padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 14px }
@@ -91,23 +97,11 @@ async function captureImportResult(browser) {
         <aside>${en ? 'Skipped 3 (invalid values 2, missing fields 1).' : '跳过 3 个（参数有误 2、缺少参数 1）。'}</aside>
       </section>
       <nav><button>⟳　${en ? 'Update' : '更新'}<span>⌄</span></button>　···</nav>
-    </main></html>`)
-    for (const colorScheme of ['light', 'dark']) {
-      await page.emulateMedia({ colorScheme })
-      await page.locator('main').screenshot({
-        path: path.join(root, 'docs', 'public', `subscription-result${en ? '-en' : ''}${colorScheme === 'dark' ? '-dark' : ''}.png`),
-        omitBackground: true
-      })
-    }
-  }
-  await page.close()
+    </main></html>`
 }
 
-// Offline example of the transport fields in NodeEditor. Regenerate with --http-only.
-async function captureHttpEditor(browser) {
-  const page = await browser.newPage({ offline: true, deviceScaleFactor: 2 })
-  for (const en of [false, true]) {
-    await page.setContent(`<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
+function editorExample(en, editor) {
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
       :root { color-scheme: light dark; --line: light-dark(#e5e5e5, #ffffff17) }
       body { margin: 0; color: light-dark(#1b1b1b, white); font: 14px/20px "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif }
       main { display: grid; gap: 9px; width: 440px; box-sizing: border-box; padding: 18px 22px 22px; background: light-dark(#fafafa, #2b2b2b); border: 1px solid var(--line); border-radius: 8px }
@@ -116,7 +110,18 @@ async function captureHttpEditor(browser) {
       .choice::after { content: ""; float: right; width: 7px; height: 7px; margin: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
       .active { border-bottom: 2px solid light-dark(#005fb8, #60cdff); padding-bottom: 4px; background: light-dark(white, #1f1f1f) }
       .multi { min-height: 56px }
-    </style><main>
+      .mieru { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px }
+      .mieru .choice { display: flex; align-items: center; justify-content: space-between }
+      .mieru .choice::after { margin: 0 2px 3px 5px }
+    </style><main class="${editor}">
+      ${editor === 'mieru' ? `
+      <section>${en ? 'Profile name' : '配置名称'}<div>Office</div></section>
+      <section>${en ? 'MTU' : '最大传输单元'}<div class="active">1400</div></section>
+      <section>${en ? 'Transport' : '传输'}<div class="choice">UDP</div></section>
+      <section>${en ? 'Port range' : '端口范围'}<div>2010-2020</div></section>
+      <section>${en ? 'Multiplexing' : '多路复用'}<div class="choice">MULTIPLEXING_LOW</div></section>
+      <section>${en ? 'Handshake mode' : '握手模式'}<div class="choice">HANDSHAKE_NO_WAIT</div></section>
+      ` : `
       <section>${en ? 'Transport' : '传输'}<div class="choice">tcp</div></section>
       <section>${en ? 'Request host' : '请求主机'}<div>cdn.example.com</div></section>
       <section>${en ? 'Path / service name' : '路径 / 服务名'}<div>/api</div></section>
@@ -124,16 +129,8 @@ async function captureHttpEditor(browser) {
       <section>${en ? 'HTTP method' : 'HTTP 方法'}<div class="active">GET</div></section>
       <section>${en ? 'Additional HTTP paths' : '其他 HTTP 路径'}<div class="multi">/news<br>/assets</div></section>
       <section>${en ? 'HTTP headers' : 'HTTP 请求头'}<div class="multi">Accept: */*<br>User-Agent: Example/1.0</div></section>
-    </main></html>`)
-    for (const colorScheme of ['light', 'dark']) {
-      await page.emulateMedia({ colorScheme })
-      await page.locator('main').screenshot({
-        path: path.join(root, 'docs', 'public', `http-editor${en ? '-en' : ''}${colorScheme === 'dark' ? '-dark' : ''}.png`),
-        omitBackground: true
-      })
-    }
-  }
-  await page.close()
+      `}
+    </main></html>`
 }
 
 async function captureAppPreview(browser) {
@@ -371,15 +368,19 @@ async function captureSitePreviews(browser) {
   }
 }
 
-const subscriptionOnly = process.argv.includes('--subscription-only')
-const importOnly = process.argv.includes('--import-only')
-const httpOnly = process.argv.includes('--http-only')
-const all = !subscriptionOnly && !importOnly && !httpOnly
+const examples = [
+  ['--subscription-only', 'subscription-ua', subscriptionExample],
+  ['--import-only', 'subscription-result', importExample],
+  ['--http-only', 'http-editor', en => editorExample(en, 'http')],
+  ['--mieru-only', 'mieru-editor', en => editorExample(en, 'mieru')]
+]
+const selected = examples.filter(([flag]) => process.argv.includes(flag))
+const all = selected.length === 0
 const browser = await chromium.launch({ headless: true, channel: 'msedge' })
 try {
-  if (all || subscriptionOnly) await captureSubscriptionPreview(browser)
-  if (all || importOnly) await captureImportResult(browser)
-  if (all || httpOnly) await captureHttpEditor(browser)
+  for (const [, file, render] of all ? examples : selected) {
+    await captureExample(browser, file, render)
+  }
   if (all) {
     await captureAppPreview(browser)
     await captureSitePreviews(browser)

@@ -34,7 +34,9 @@ For a one-time test, click the arrow next to **Test**, choose **Current list** o
 <img class="guide-preview light-only" src="/node-test-en.png" alt="Test menu with five visible nodes, eight in total and Smart hybrid as the default" />
 <img class="guide-preview dark-only" src="/node-test-en-dark.png" alt="Test menu with five visible nodes, eight in total and Smart hybrid as the default" />
 
-Results show latency in milliseconds. Smart hybrid runs a TCP check first for supported nodes. If the proxy core is missing and Netch uses the TCP result, the **Test method** column shows TCPing. In narrow windows, hover over the latency value to see the method.
+Results show latency in milliseconds. If the first IP address fails, TCPing, ICMPing and the Smart hybrid TCP check try the node’s own alternate address when available.
+
+Smart hybrid runs a TCP check first for supported nodes. If the proxy core is missing and Netch uses the TCP result, the **Test method** column shows TCPing. In narrow windows, hover over the latency value to see the method.
 
 ### Subscription User-Agent {#subscription-user-agent}
 
