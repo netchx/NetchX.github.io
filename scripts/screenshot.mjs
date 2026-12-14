@@ -103,6 +103,39 @@ async function captureImportResult(browser) {
   await page.close()
 }
 
+// Offline example of the transport fields in NodeEditor. Regenerate with --http-only.
+async function captureHttpEditor(browser) {
+  const page = await browser.newPage({ offline: true, deviceScaleFactor: 2 })
+  for (const en of [false, true]) {
+    await page.setContent(`<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
+      :root { color-scheme: light dark; --line: light-dark(#e5e5e5, #ffffff17) }
+      body { margin: 0; color: light-dark(#1b1b1b, white); font: 14px/20px "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif }
+      main { display: grid; gap: 9px; width: 440px; box-sizing: border-box; padding: 18px 22px 22px; background: light-dark(#fafafa, #2b2b2b); border: 1px solid var(--line); border-radius: 8px }
+      div { box-sizing: border-box; margin-top: 4px; min-height: 32px; padding: 5px 10px; background: light-dark(white, #ffffff0e); border: 1px solid var(--line); border-bottom-color: light-dark(#8a8a8a, #ffffff8b); border-radius: 4px }
+      .choice { border-bottom-color: light-dark(#ccc, #ffffff2b) }
+      .choice::after { content: ""; float: right; width: 7px; height: 7px; margin: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
+      .active { border-bottom: 2px solid light-dark(#005fb8, #60cdff); padding-bottom: 4px; background: light-dark(white, #1f1f1f) }
+      .multi { min-height: 56px }
+    </style><main>
+      <section>${en ? 'Transport' : '传输'}<div class="choice">tcp</div></section>
+      <section>${en ? 'Request host' : '请求主机'}<div>cdn.example.com</div></section>
+      <section>${en ? 'Path / service name' : '路径 / 服务名'}<div>/api</div></section>
+      <section>${en ? 'Header type' : '伪装类型'}<div>http</div></section>
+      <section>${en ? 'HTTP method' : 'HTTP 方法'}<div class="active">GET</div></section>
+      <section>${en ? 'Additional HTTP paths' : '其他 HTTP 路径'}<div class="multi">/news<br>/assets</div></section>
+      <section>${en ? 'HTTP headers' : 'HTTP 请求头'}<div class="multi">Accept: */*<br>User-Agent: Example/1.0</div></section>
+    </main></html>`)
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme })
+      await page.locator('main').screenshot({
+        path: path.join(root, 'docs', 'public', `http-editor${en ? '-en' : ''}${colorScheme === 'dark' ? '-dark' : ''}.png`),
+        omitBackground: true
+      })
+    }
+  }
+  await page.close()
+}
+
 async function captureAppPreview(browser) {
   if (!existsSync(mockupPath)) {
     throw new Error(`WinUI mockup not found: ${mockupPath}`)
@@ -340,11 +373,14 @@ async function captureSitePreviews(browser) {
 
 const subscriptionOnly = process.argv.includes('--subscription-only')
 const importOnly = process.argv.includes('--import-only')
+const httpOnly = process.argv.includes('--http-only')
+const all = !subscriptionOnly && !importOnly && !httpOnly
 const browser = await chromium.launch({ headless: true, channel: 'msedge' })
 try {
-  if (!importOnly) await captureSubscriptionPreview(browser)
-  if (!subscriptionOnly) await captureImportResult(browser)
-  if (!subscriptionOnly && !importOnly) {
+  if (all || subscriptionOnly) await captureSubscriptionPreview(browser)
+  if (all || importOnly) await captureImportResult(browser)
+  if (all || httpOnly) await captureHttpEditor(browser)
+  if (all) {
     await captureAppPreview(browser)
     await captureSitePreviews(browser)
   }
@@ -352,4 +388,4 @@ try {
   await browser.close()
 }
 
-console.log(`Preview images written to ${subscriptionOnly || importOnly ? path.join(root, 'docs', 'public') : previewDir}`)
+console.log(`Preview images written to ${all ? previewDir : path.join(root, 'docs', 'public')}`)

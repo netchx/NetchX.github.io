@@ -43,6 +43,28 @@ VMess nodes use their own mKCP values and inherit any unspecified values from th
 
 VLESS and VMess support custom IDs and UDP packet encoding. Netch handles SHA-256 certificate pins separately from TLS client fingerprints. If the selected core cannot preserve a requested certificate pin or ECH setting, Netch skips the node and shows the reason.
 
+### Node formats and defaults
+
+- VLESS links can encode `host:port` together in Base64. Enclose IPv6 addresses in brackets, as in `[2001:db8::1]:443`.
+- VMess QR code JSON accepts an array for `alpn` and an object for XHTTP `extra`. The packet encoding field can be `packet-encoding`, `packet_encoding` or `packetEncoding`.
+- For sing-box SSH nodes, the username defaults to `root` and the port defaults to `22` when omitted.
+
+### Mihomo transport settings
+
+VLESS and VMess support Clash HTTP camouflage with `network: http` and `http-opts`. In the node editor, set **Transport** to `tcp` and enter `http` in **Header type**. Put `Host` in **Request host** and the first path in **Path / service name**. Enter each additional path on its own line and each header on a separate line in `Name: Value` format.
+
+Mihomo and Xray preserve commas in newly imported paths. For example, `/a,b` is one path. When loading older Xray profiles, Netch automatically moves previously comma-separated paths into the corresponding fields.
+
+**HTTP camouflage example** (node editor detail)
+
+<img class="guide-preview light-only" src="/http-editor-en.png" alt="Example HTTP camouflage settings with GET, the primary path /api and additional paths /news and /assets" />
+<img class="guide-preview dark-only" src="/http-editor-en-dark.png" alt="Example HTTP camouflage settings with GET, the primary path /api and additional paths /news and /assets" />
+
+- XHTTP accepts `headers`, `no-grpc-header`, `x-padding-bytes` and `reuse-settings` under `xhttp-opts`. Netch keeps the request host and the TLS verification name separate.
+- gRPC supports `grpc-opts.grpc-user-agent`. The Shadowsocks `v2ray-plugin` supports `plugin-opts.headers` in WebSocket mode.
+
+VLESS and VMess can keep `method` in their usual share formats. Netch uses a `Netch://` link to preserve multiple paths, custom headers or other advanced settings.
+
 ### Certificate checks and node sharing
 
 - TUIC can verify certificates with SNI disabled. When a sing-box configuration omits `server_name`, Netch uses the server address for certificate checks and keeps the WebSocket `Host` header separate.

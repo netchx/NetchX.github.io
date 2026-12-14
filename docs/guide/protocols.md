@@ -43,6 +43,28 @@ VMess 的 mKCP 参数以节点设置为先，未指定的项沿用全局设置�
 
 VLESS 和 VMess 支持自定义 ID 和 UDP 封装设置。证书 SHA-256 指纹与客户端 TLS 指纹分别处理。若所选内核无法保留指定的证书指纹或 ECH 设置，Netch 会跳过该节点并提示原因。
 
+### 节点格式与默认值
+
+- VLESS 支持将 `主机:端口` 一起用 Base64 编码的链接。IPv6 地址要加方括号，例如 `[2001:db8::1]:443`。
+- VMess 二维码的 JSON 可以使用数组形式的 `alpn`、对象形式的 XHTTP `extra`，以及 `packet-encoding`、`packet_encoding` 或 `packetEncoding`。
+- 导入 sing-box SSH 节点时，省略用户名或端口会分别使用 `root` 和 `22`。
+
+### Mihomo 传输参数
+
+VLESS 和 VMess 支持 Clash 的 `network: http` 与 `http-opts`。在节点编辑器中，把「传输」设为 `tcp`，在「伪装类型」中填入 `http`。将 `Host` 填入「请求主机」，在「路径 / 服务名」填写首条路径。其他路径每行一条，请求头按 `名称: 值` 的格式逐行填写。
+
+Mihomo 和 Xray 都会保留新导入路径中的逗号。例如 `/a,b` 表示一条路径。加载旧版 Xray 节点时，Netch 会自动将原先用逗号分隔的路径拆分到相应字段。
+
+**HTTP 伪装示例图**（节点编辑器局部）
+
+<img class="guide-preview light-only" src="/http-editor.png" alt="HTTP 伪装设置示例图，方法为 GET，主路径为 /api，其他路径为 /news 和 /assets" />
+<img class="guide-preview dark-only" src="/http-editor-dark.png" alt="HTTP 伪装设置示例图，方法为 GET，主路径为 /api，其他路径为 /news 和 /assets" />
+
+- XHTTP 可读取 `xhttp-opts` 中的 `headers`、`no-grpc-header`、`x-padding-bytes` 和 `reuse-settings`。请求主机与 TLS 验证域名分别保留。
+- gRPC 支持 `grpc-opts.grpc-user-agent`。Shadowsocks 的 `v2ray-plugin` 在 WebSocket 模式下支持 `plugin-opts.headers`。
+
+VLESS 和 VMess 可在原分享格式中保留 HTTP 方法 `method`。若还需保留多条路径、自定义请求头或其他专用参数，Netch 会生成 `Netch://` 链接。
+
 ### 证书校验与节点分享
 
 - TUIC 可以关闭 SNI 并继续校验证书。导入 sing-box 配置时，若未指定 `server_name`，Netch 使用服务器地址校验证书，保留独立的 WebSocket `Host` 请求头。
