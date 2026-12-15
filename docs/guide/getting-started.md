@@ -12,6 +12,16 @@
 
 首次启动时，Windows 可能请求管理员权限或提示安装网络组件。进程模式依赖 NetFilter 驱动与系统 BFE 服务，TUN 模式需要创建虚拟网卡。
 
+Netch 随包提供 Mihomo、进程、TUN 和共享模式组件。首次启动需要 sing-box 或 Xray 的节点时，确认下载后会自动继续。也可在「下载 → 程序与核心」提前安装，或从核心行的「更多操作」选择「从 ZIP 安装」。
+
+<img class="guide-preview light-only" src="/downloads.png" alt="下载页中的可选核心" />
+<img class="guide-preview dark-only" src="/downloads-dark.png" alt="下载页中的可选核心" />
+
+「设置 → 更新与下载 → 下载通道」默认使用 GitHub。选择「自动」后，GitHub 下载失败时会通过所选 HTTPS 镜像重试一次。手动取消不会触发重试。订阅下载不受此设置影响。
+
+<img class="guide-preview light-only" src="/sources.png" alt="自动下载通道与所选 HTTPS 镜像" />
+<img class="guide-preview dark-only" src="/sources-dark.png" alt="自动下载通道与所选 HTTPS 镜像" />
+
 ## 3. 导入节点
 
 打开「节点」页面，导入订阅链接、剪贴板中的分享链接，或手动添加节点。

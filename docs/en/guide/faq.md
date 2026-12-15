@@ -60,3 +60,24 @@ In-app updates preserve `data/`, `logging/` and `mode/`. For a manual update, ex
 ## Where can I report a problem?
 
 Open an issue on [GitHub Issues](https://github.com/NetchX/Netch/issues) and include the app version, Windows version, logs and reproduction steps.
+
+## Why are sing-box and Xray missing?
+
+Both are optional. Install them in **Downloads** or confirm the prompt when connecting. For offline installation, use a trusted Windows x64 ZIP. Keep the matching libcronet.dll in the sing-box ZIP. To remove an unused core, open the core menu and select **Uninstall**. This keeps your nodes and settings.
+
+## Does “Include prereleases” apply to cores?
+
+This setting applies only to Netch. Managed cores use stable releases, including when you choose a version or install from ZIP. If you have a prerelease core, install a stable version from **Downloads**. MASQUE nodes are retained, but require stable sing-box 1.15.0 or later with `masque-client` support.
+
+## What happens to previous versions after an update?
+
+Netch checks free space on the installation drive and extracts the new files there before replacing the current version. If a sing-box update was interrupted, select **Repair** in Downloads to reinstall the matching executable and DLL. Updates to Netch and its cores keep no backup and do not restore the old version on failure. If an update is interrupted, reinstall the affected core from **Downloads → Choose version**, or extract the full Netch package again if the app cannot start. Startup cleanup removes unused older Netch runtime caches and keeps the current cache and settings.
+
+When uninstalling a core, Netch removes only its own marked firewall rules for the exact executable path with the original access scope. It keeps unmarked legacy rules and rules you restricted to specific networks or interfaces. Netch retries interrupted removals on the next launch.
+
+## Why is a download marked as unverified?
+
+Before extracting an app or core download, Netch compares it with a built-in or official SHA-256 digest. A mismatch stops installation. If a trusted digest is unavailable, Netch shows the source and filename and defaults to Cancel. A digest from the same mirror does not count as independent verification.
+
+<img class="guide-preview light-only" src="/verify-download-en.png" alt="Example of an unverified mirror download with Cancel selected" />
+<img class="guide-preview dark-only" src="/verify-download-en-dark.png" alt="Example of an unverified mirror download with Cancel selected" />

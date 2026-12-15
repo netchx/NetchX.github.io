@@ -12,8 +12,8 @@ Netch 内置支持 19 种代理协议，并支持 External CLI 外部节点与�
 | TrustTunnel / ShadowQUIC | ✅ | Mihomo | — |
 | Mieru | ✅ | Mihomo | [端口配对与 MTU](#mieru) |
 | WireGuard / AmneziaWG | ✅ | Mihomo | sing-box（WireGuard 多接口地址） |
-| NaiveProxy | ❌ | sing-box | 随附 `libcronet.dll` |
-| MASQUE | ✅ | sing-box | 需在下载页替换为 `>= 1.15.0-alpha.7` |
+| NaiveProxy | ❌ | sing-box | 随 sing-box 安装 `libcronet.dll` |
+| MASQUE | ✅ | sing-box | 需要支持 `masque-client` 的 sing-box 正式版 `>= 1.15.0`，正式版 1.14.9 暂不支持。 |
 | SOCKS5 | ✅ UoT | 直连 / Mihomo | sing-box（UoT） |
 | HTTP / HTTPS / SSH | ❌ | Mihomo | sing-box |
 | External CLI | 按核心而定 | 第三方 CLI | 可直出 SOCKS5；网页代理经 Mihomo 桥接 HTTP |
@@ -21,6 +21,8 @@ Netch 内置支持 19 种代理协议，并支持 External CLI 外部节点与�
 ✅ 原生支持 UDP · ✅ UoT 支持 UDP 及 UoT · ⚠️ UoT 需开启 UoT · ❌ 不支持 UDP
 
 ## 多核心
+
+Netch 随包提供 Mihomo、进程、TUN 和共享模式组件。首次启动需要 sing-box 或 Xray 的节点时，确认下载后会自动继续。也可在「下载 → 程序与核心」提前安装，或从核心行的「更多操作」选择「从 ZIP 安装」。
 
 默认使用 Mihomo。Netch 会按协议与传输特性调度 sing-box 或 Xray-core；也可以在设置中为单个协议指定自定义核心。
 

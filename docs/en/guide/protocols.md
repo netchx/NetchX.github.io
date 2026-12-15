@@ -12,8 +12,8 @@ Netch supports 19 proxy protocols, plus External CLI nodes and per-protocol cust
 | TrustTunnel / ShadowQUIC | ✅ | Mihomo | — |
 | Mieru | ✅ | Mihomo | [Port pairs and MTU](#mieru) |
 | WireGuard / AmneziaWG | ✅ | Mihomo | sing-box (WireGuard multiple addresses) |
-| NaiveProxy | ❌ | sing-box | Bundled with `libcronet.dll` |
-| MASQUE | ✅ | sing-box | Update sing-box to `>= 1.15.0-alpha.7` in Downloads |
+| NaiveProxy | ❌ | sing-box | Installs `libcronet.dll` with sing-box |
+| MASQUE | ✅ | sing-box | Requires stable sing-box `>= 1.15.0` with `masque-client`. Stable 1.14.9 cannot run MASQUE. |
 | SOCKS5 | ✅ UoT | Direct / Mihomo | sing-box (UoT) |
 | HTTP / HTTPS / SSH | ❌ | Mihomo | sing-box |
 | External CLI | Depends on core | Third-party CLI | Direct SOCKS5 output; Web Proxy bridged to HTTP via Mihomo |
@@ -21,6 +21,8 @@ Netch supports 19 proxy protocols, plus External CLI nodes and per-protocol cust
 ✅ Native UDP · ✅ UoT supports UDP and UoT · ⚠️ UoT requires UoT enabled · ❌ No UDP support
 
 ## Multiple cores
+
+Netch includes Mihomo and the components for Process, TUN and Share modes. When a node first needs sing-box or Xray, confirm the download to continue. You can also install cores in advance under **Downloads → App and cores**, or choose **More actions → Install from ZIP** on the core row.
 
 Mihomo is the default. Netch selects sing-box or Xray-core based on the protocol and transport, and can bind a custom core to a protocol in Settings.
 

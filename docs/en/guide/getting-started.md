@@ -12,6 +12,16 @@ Run `Netch.App.exe` as administrator.
 
 On first launch, Windows may ask for administrator permission or prompt you to install a network component. Process mode depends on the NetFilter driver and the Windows BFE service. TUN mode creates a virtual network adapter.
 
+Netch includes Mihomo and the components for Process, TUN and Share modes. When a node first needs sing-box or Xray, confirm the download to continue. You can also install cores in advance under **Downloads → App and cores**, or choose **More actions → Install from ZIP** on the core row.
+
+<img class="guide-preview light-only" src="/downloads-en.png" alt="Optional cores in Downloads" />
+<img class="guide-preview dark-only" src="/downloads-en-dark.png" alt="Optional cores in Downloads" />
+
+**Settings → Updates and downloads → Download channel** defaults to GitHub. Choose **Automatic** to retry a failed GitHub download once through the selected HTTPS mirror. Cancelling stops the download. This setting does not affect subscriptions.
+
+<img class="guide-preview light-only" src="/sources-en.png" alt="Automatic download channel and the selected HTTPS mirror" />
+<img class="guide-preview dark-only" src="/sources-en-dark.png" alt="Automatic download channel and the selected HTTPS mirror" />
+
 ## 3. Import nodes
 
 Open the **Nodes** page and import a subscription, a share link from the clipboard, or add a node manually.
