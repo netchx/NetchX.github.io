@@ -63,7 +63,9 @@ Existing subscriptions with a blank User-Agent follow the global default. Each s
 
 In **Settings → Network → DNS**, Outbound DNS resolves node hostnames and directly connected AioDNS upstreams. If your local resolver uses a custom port, enter `127.0.0.1:5353` or `[::1]:5353`. The default transport is UDP and the default port is 53. For TCP, enter `tcp://127.0.0.1:5353`.
 
-Outbound DNS requires an IP address. Configure DoH and DoT in the AioDNS upstream settings. If the outbound resolver returns no usable addresses, Netch tries system DNS.
+Outbound DNS requires a server IP address. For encrypted queries, enter `tls://1.1.1.1` (DoT, default port 853) or `https://1.1.1.1/dns-query` (DoH, default port 443). The server certificate must be valid for that IP. Preserve the case of the DoH path and query parameters.
+
+If your provider only supplies a hostname, enter it in the AioDNS upstream settings. If the outbound resolver returns no usable addresses, Netch tries system DNS.
 
 ## 4. Create a scene
 

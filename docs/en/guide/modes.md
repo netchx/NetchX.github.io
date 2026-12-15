@@ -13,6 +13,12 @@ Netch provides four modes. Process mode is the usual choice for PC games, TUN co
 
 After updating the mode rules, select **ChatGPT / Codex** in a scene to proxy both apps. Loopback traffic stays local by default. Select **Unity Hub** to include the Unity Editor, licensing client and Package Manager. Existing scenes can keep their original Unity rules.
 
+## Syncing mode rules
+
+When you check for rule updates in **Downloads**, Netch ignores differences between CRLF and LF and a single optional final newline. Extra blank lines, duplicate entries and changes in rule order still count as differences.
+
+If both copies changed, Netch keeps your local file by default. Choose **Use remote** and sync to replace it, or choose **Save a copy** to keep both versions.
+
 ## Combining modes
 
 A scene can select multiple **Process** targets and run **Web Proxy** or **Share** alongside them.
