@@ -1,6 +1,6 @@
 # 下载 Netch
 
-最新版本：`2.1.6`
+最新版本：`2.2.0`
 
 [前往 GitHub Releases 下载](https://github.com/NetchX/Netch/releases/latest)
 
@@ -11,7 +11,7 @@
 | **自带框架版** | 已内置 .NET 10 与 Windows App SDK | 大多数用户，无需额外安装 |
 | **系统框架版** | 需安装 .NET 10 Runtime (x64) | 已安装运行时、希望使用精简包 |
 
-两个版本都以 `.7z` 压缩包发布，包含代理内核、驱动、规则、许可证与运行所需文件。
+两个版本均为 `.7z` 压缩包，预装 Mihomo。需要 Xray 或 sing-box 时，可在「下载」页提前安装，也可在首次连接时确认下载。离线安装方法见[常见问题](./guide/faq.md)。
 
 ## 系统要求
 

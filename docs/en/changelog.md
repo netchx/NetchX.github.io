@@ -2,6 +2,14 @@
 
 See [GitHub Releases](https://github.com/NetchX/Netch/releases) for every version and checksum.
 
+## 2.2.0
+
+- Both packages now ship with Mihomo as the only preinstalled proxy core to reduce download size. Install Xray or sing-box from Downloads or confirm the download when you first connect to a node that needs it. Uninstalling a core keeps your nodes and settings.
+- Added imports for SIP008, sing-box, Xray and WireGuard configurations. Imports now explain why nodes were skipped. Subscription refreshes better preserve nodes, certificate verification and transport settings.
+- Added DNS over TLS and DNS over HTTPS for outbound lookups. Fixed handling of IPv6 addresses and case-sensitive DoH paths. DNS lookups now ignore unrelated records.
+- The Nodes page uses your default latency test method. You can choose another method for a single test without changing the default.
+- Fixed line ending differences being mistaken for local edits to custom mode rules. Sync now retains the last verified copy for comparison.
+
 ## 2.1.6
 
 - Set a default User-Agent for subscriptions, save favorites or override it per subscription. The setup wizard now replaces nodes only after saving succeeds.

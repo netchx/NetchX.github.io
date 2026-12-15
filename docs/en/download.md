@@ -1,6 +1,6 @@
 # Download Netch
 
-Latest version: `2.1.6`
+Latest version: `2.2.0`
 
 [Download from GitHub Releases](https://github.com/NetchX/Netch/releases/latest)
 
@@ -11,7 +11,7 @@ Latest version: `2.1.6`
 | **Self-contained** | Includes .NET 10 and Windows App SDK | Most users; no extra runtime |
 | **Framework-dependent** | Requires .NET 10 Runtime (x64) | Systems that already have the runtime |
 
-Both packages are published as `.7z` archives and include the proxy cores, drivers, rules, licenses and runtime files.
+Both `.7z` archives include Mihomo. Install Xray or sing-box from Downloads or confirm the download on first use. For offline installation, see the [FAQ](./guide/faq.md).
 
 ## Requirements
 
