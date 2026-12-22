@@ -13,7 +13,7 @@ Netch 内置支持 19 种代理协议，并支持 External CLI 外部节点与�
 | Mieru | ✅ | Mihomo | [端口配对与 MTU](#mieru) |
 | WireGuard / AmneziaWG | ✅ | Mihomo | sing-box（WireGuard 多接口地址） |
 | NaiveProxy | ❌ | sing-box | 随 sing-box 安装 `libcronet.dll` |
-| MASQUE | ✅ | sing-box | 需要支持 `masque-client` 的 sing-box 正式版 `>= 1.15.0`，正式版 1.14.9 暂不支持。 |
+| MASQUE | ✅ | sing-box | 需要支持 `masque-client` 的 sing-box 正式版 `>= 1.15.0`，正式版 1.14.10 暂不支持。 |
 | SOCKS5 | ✅ UoT | 直连 / Mihomo | sing-box（UoT） |
 | HTTP / HTTPS / SSH | ❌ | Mihomo | sing-box |
 | External CLI | 按核心而定 | 第三方 CLI | 可直出 SOCKS5；网页代理经 Mihomo 桥接 HTTP |
