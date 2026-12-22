@@ -69,14 +69,45 @@ If your provider only supplies a hostname, enter it in the AioDNS upstream setti
 
 ## 4. Create a scene
 
-Create a scene on the **Scenes** page:
+In **2.2.0**, create a scene on the **Scenes** page, select a node and a mode, then save and start the scene.
 
-1. Select a node.
-2. Select a mode.
-3. Select the processes or routes to accelerate.
-4. Save and start.
+### Creating a scene in development builds
 
-Scenes can be pinned to the tray, assigned a global shortcut, or started automatically when Netch opens.
+The following layouts, split routing and front proxies are not included in 2.2.0.
+
+In the setup wizard, choose **Specific programs**, **Web proxy**, or **All traffic (TUN)** on the left. Configure the selected mode on the right.
+
+On the **Scenes** page, select **New scene**.
+
+1. Select one or more modes on the left and an exit node on the right. Searching either list preserves your selections.
+2. Optionally choose a scene icon and enter a scene name. If you leave the name blank, Netch generates one from the selected modes.
+3. Once both selections are ready, select **Create**. To customize routes first, open **Routing and front proxy** and configure [scene routes](#scene-routes).
+4. Start the scene from the Scenes page after creating it.
+
+<img class="guide-preview wide light-only" src="/scene-create-en.png" alt="New scene with two modes and exit node HKG 01 selected" />
+<img class="guide-preview wide dark-only" src="/scene-create-en-dark.png" alt="New scene in dark mode with two modes and exit node HKG 01 selected" />
+
+Editing an existing scene still opens the original route editor directly, where you can adjust mode groups, front proxies, exit nodes, TCP/UDP routes and priority.
+
+### Scene routes {#scene-routes}
+
+Whether you open **Routing and front proxy** from the new scene window or edit an existing scene, you use the same route editor. Process modes with identical independent settings share a route card. A pinned exit stays independent even if it matches the current default. To make a mode track future changes, click its row and choose **Follow default**.
+
+- Each mode has its own row. Click **+** on the right of the route header to add or move modes. Choose **New route** to set a separate exit.
+- Click the title to edit the entire group. With front proxy A and exit B, the path is **Local → A → B → Target**. Each route supports one front proxy.
+- Set separate TCP and UDP exits as needed. Proxied DNS follows the default UDP route unless you override it on the default card. If UDP is direct, select a DNS route explicitly.
+- Drag a Process mode row to move it. Web Proxy, TUN and Share always follow the default. TUN requires proxies for both protocols. Use its bypass rules for direct destinations.
+
+Moving a mode preserves its priority. Use **Priority** to reorder modes. When several modes match a process, the destination must also match the selected mode's IP rules. New temporary process rules in a scene with multiple Process modes use the default route. Check its UDP support if UDP proxying is enabled.
+
+**Test route** shows HTTP latency for TCP and NAT results for UDP on the corresponding cards. It leaves node list latency unchanged.
+
+<img class="guide-preview light-only" src="/scene-routes-en.png" alt="Scene editor with two routes and three mode rows. The Default card shows HKG 02 → HKG 01 with Age of Empires IV and locked PAC Web Proxy, while the second card shows HKG 03 with COD18" />
+<img class="guide-preview dark-only" src="/scene-routes-en-dark.png" alt="Scene editor with two routes and three mode rows. The Default card shows HKG 02 → HKG 01 with Age of Empires IV and locked PAC Web Proxy, while the second card shows HKG 03 with COD18" />
+
+These independent routes and upstream proxies run on one compatible Mihomo core; a scene cannot mix in sing-box, Xray or other cores. If a route references an invalid node, select a valid node in the scene editor before starting again.
+
+Use the options icon in the header to pin the scene to the tray or assign a global shortcut; scenes can also connect automatically when Netch opens.
 
 ## Directory layout
 

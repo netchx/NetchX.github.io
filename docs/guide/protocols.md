@@ -26,6 +26,8 @@ Netch 随包提供 Mihomo、进程、TUN 和共享模式组件。首次启动需
 
 默认使用 Mihomo。Netch 会按协议与传输特性调度 sing-box 或 Xray-core；也可以在设置中为单个协议指定自定义核心。
 
+开发版中，使用进程独立线路、协议分流或前置代理的场景由单个兼容的 Mihomo 核心承载，不能混用 sing-box、Xray 或不同的自定义核心。
+
 核心文件位于 `bin/`。更新核心时，应用内更新会保留比发行包更新的本地内核。
 
 ## 订阅格式和参数 {#subscription-formats}

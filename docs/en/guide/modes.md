@@ -23,6 +23,8 @@ If both copies changed, Netch keeps your local file by default. Choose **Use rem
 
 A scene can select multiple **Process** targets and run **Web Proxy** or **Share** alongside them.
 
+In development builds, you can assign independent routes to different Process modes. Independent routes with the same path share a card. Click a route title to set the group's front proxy, exit node, and TCP/UDP routes, or click a mode row to move it to another group or give it independent settings. Process modes can be dragged; non-process modes always follow the default route, and matching order is adjusted separately under **Priority**. See [Scene routes](./getting-started.md#scene-routes).
+
 **TUN** can merge multiple routes, but cannot be combined with the other three mode types.
 
 ## Choosing a mode

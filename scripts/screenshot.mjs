@@ -133,6 +133,141 @@ function editorExample(en, editor) {
     </main></html>`
 }
 
+function routeEditorExample(en) {
+  const icon = (body, size = 16, stroke = 1.8) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`
+  const icons = {
+    gamepad: icon(`
+      <path d="M7 8h10a4.5 4.5 0 0 1 4.3 5.8l-.8 2.7a2.4 2.4 0 0 1-4.2.8l-1.1-1.3a2.2 2.2 0 0 0-1.7-.8h-3a2.2 2.2 0 0 0-1.7.8l-1.1 1.3a2.4 2.4 0 0 1-4.2-.8l-.8-2.7A4.5 4.5 0 0 1 7 8Z"/>
+      <path d="M7.5 11v3M6 12.5h3M15 11.4h.01M17 13.4h.01"/>
+    `, 19, 1.7),
+    sliders: icon(`
+      <path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h8M16 17h4"/>
+      <circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/>
+    `, 15, 1.7),
+    globe: icon('<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>'),
+    pulse: icon('<path d="M3 12h4l2.2-5.5 4 11L15.5 12H21"/>', 13, 1.9),
+    route: icon(`
+      <circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/>
+      <path d="M6 16V9a3 3 0 0 1 3-3h7"/>
+    `, 18, 1.8),
+    server: icon(`
+      <rect x="4" y="4.5" width="16" height="6.5" rx="2"/><rect x="4" y="13" width="16" height="6.5" rx="2"/>
+      <path d="M8 7.7h.01M8 16.2h.01M12 7.7h4.5M12 16.2h4.5"/>
+    `, 18, 1.7),
+    pencil: icon(`
+      <path d="M4.5 19.5h4l10-10a2.1 2.1 0 0 0-3-3l-10 10v3Z"/>
+      <path d="M14 8l2.5 2.5"/>
+    `, 15, 1.7),
+    chevron: icon('<path d="M6 9l6 6 6-6"/>', 11, 2.2),
+    lock: icon('<rect x="5.5" y="10" width="13" height="9.5" rx="2.2"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>', 11, 2),
+    plus: icon('<path d="M12 5v14M5 12h14"/>', 13, 2),
+    sort: icon('<path d="M8 9l4-4 4 4M8 15l4 4 4-4"/>', 12, 2)
+  }
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
+      :root {
+        color-scheme: light dark;
+        --text: light-dark(#1b1b1b, #ffffff);
+        --secondary: light-dark(#3f3f3f, #e0e0e0);
+        --muted: light-dark(#616161, #c9c9c9);
+        --accent: light-dark(#005fb8, #60cdff);
+        --accent-soft: light-dark(#edf5fe, #60cdff18);
+        --success: light-dark(#0f7b0f, #6ccb5f);
+        --line: light-dark(#e4e4e4, #ffffff18);
+        --line-strong: light-dark(#b8b8b8, #ffffff52);
+        --panel: light-dark(#fafafa, #2b2b2b);
+        --card: light-dark(#ffffff, #323232);
+        --well: light-dark(#f4f4f4, #393939);
+        --primary-text: light-dark(#ffffff, #151515);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--text); font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif }
+      button, input { font: inherit; color: inherit; }
+      main { width: 440px; padding: 14px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden }
+      .content { width: 422px }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; margin-bottom: 10px }
+      h1 { margin: 0; font-size: 19px; line-height: 26px; font-weight: 600; letter-spacing: -.015em }
+      .top-actions { display: flex; align-items: center; gap: 4px }
+      .test-btn { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 7px; border: 0; border-radius: 5px; background: transparent; color: var(--accent); font-size: 12.5px; font-weight: 600; white-space: nowrap }
+      .options-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--secondary) }
+      .scene-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px }
+      .icon-select { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 38px; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-bottom-color: var(--line-strong); border-radius: 6px; background: var(--card); color: var(--text) }
+      .scene-name { flex: 1; min-width: 0; height: 38px; padding: 0 11px; border: 1px solid var(--line); border-bottom-color: var(--line-strong); border-radius: 6px; background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 600; outline: none }
+      .summary-row { display: flex; align-items: center; justify-content: space-between; min-height: 24px; padding: 0 2px; margin-bottom: 8px }
+      .summary-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums }
+      .priority-btn { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 4px; border: 0; border-radius: 4px; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600 }
+      .routes { display: flex; flex-direction: column; gap: 14px }
+      .route-card { padding: 10px 10px 10px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--card) }
+      .route-head { display: flex; align-items: center; gap: 7px; min-height: 26px }
+      .route-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 24px }
+      .route-icon.route { color: var(--accent) }
+      .route-icon.server { color: var(--success) }
+      .route-title { font-size: 13.5px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap }
+      .route-title .arrow { margin: 0 2px; color: var(--muted); font-weight: 500 }
+      .badge-default { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600; white-space: nowrap }
+      .edit-btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 26px; width: 26px; height: 26px; margin-left: auto; padding: 0; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted) }
+      .mode-row { display: flex; flex-direction: column; gap: 6px; margin-top: 16px }
+      .mode-item { display: inline-flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--well); color: var(--secondary); font-size: 13px; line-height: 18px; white-space: nowrap }
+      .mode-item.process { color: var(--text) }
+      .mode-item.locked { background: var(--card); color: var(--muted) }
+      .mode-item .label { min-width: 0; overflow: hidden; text-overflow: ellipsis }
+      .mode-item .glyph { margin-left: auto; flex: 0 0 auto; color: var(--muted) }
+      .add-mode { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 36px; width: 36px; height: 30px; padding: 0; border: 1px dashed var(--line-strong); border-radius: 6px; background: transparent; color: var(--muted) }
+      .new-route { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 35px; margin-top: 8px; padding: 0; border: 1px dashed var(--line-strong); border-radius: 7px; background: transparent; color: var(--secondary); font-size: 12.5px; font-weight: 600 }
+      .footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px }
+      .dialog-btn { height: 32px; min-width: 74px; padding: 0 16px; border: 1px solid var(--line); border-bottom-color: var(--line-strong); border-radius: 5px; background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 600 }
+      .dialog-btn.primary { border-color: var(--accent); background: var(--accent); color: var(--primary-text) }
+    </style><main>
+      <div class="content">
+        <header class="topbar">
+          <h1>${en ? 'Edit scene' : '编辑场景'}</h1>
+          <div class="top-actions">
+            <button class="test-btn" type="button">${icons.pulse}<span>${en ? 'Test route' : '测试线路'}</span></button>
+            <button class="options-btn" type="button" aria-label="${en ? 'Options: global hotkey and tray' : '选项：全局热键和托盘'}">${icons.sliders}</button>
+          </div>
+        </header>
+        <div class="scene-row">
+          <button class="icon-select" type="button" aria-label="${en ? 'Scene icon' : '场景图标'}">${icons.gamepad}</button>
+          <input class="scene-name" type="text" value="${en ? 'PC games' : 'PC 游戏'}" readonly aria-label="${en ? 'Scene name' : '场景名称'}" />
+        </div>
+        <div class="summary-row">
+          <span class="summary-count">${en ? '2 routes · 3 modes' : '2 条线路 · 3 个模式'}</span>
+          <button class="priority-btn" type="button">${icons.sort}<span>${en ? 'Priority' : '优先级'}</span></button>
+        </div>
+        <div class="routes">
+          <section class="route-card">
+            <div class="route-head">
+              <span class="route-icon route">${icons.route}</span>
+              <span class="route-title">HKG 02<span class="arrow">→</span>HKG 01</span>
+              <span class="badge-default">${en ? 'Default' : '默认'}</span>
+              <button class="edit-btn" type="button" aria-label="${en ? 'Edit route' : '编辑线路'}">${icons.pencil}</button>
+              <button class="add-mode" type="button" aria-label="${en ? 'Add mode' : '添加模式'}">${icons.plus}</button>
+            </div>
+            <div class="mode-row">
+              <button class="mode-item process" type="button">${icons.gamepad}<span class="label">Age of Empires IV</span><span class="glyph">${icons.chevron}</span></button>
+              <span class="mode-item locked">${icons.globe}<span class="label">${en ? 'PAC Web Proxy' : 'PAC 网页代理'}</span><span class="glyph">${icons.lock}</span></span>
+            </div>
+          </section>
+          <section class="route-card">
+            <div class="route-head">
+              <span class="route-icon server">${icons.server}</span>
+              <span class="route-title">HKG 03</span>
+              <button class="edit-btn" type="button" aria-label="${en ? 'Edit route' : '编辑线路'}">${icons.pencil}</button>
+              <button class="add-mode" type="button" aria-label="${en ? 'Add mode' : '添加模式'}">${icons.plus}</button>
+            </div>
+            <div class="mode-row">
+              <button class="mode-item process" type="button">${icons.gamepad}<span class="label">COD18</span><span class="glyph">${icons.chevron}</span></button>
+            </div>
+          </section>
+        </div>
+        <button class="new-route" type="button">${icons.plus}<span>${en ? 'New route' : '新建线路'}</span></button>
+        <footer class="footer">
+          <button class="dialog-btn" type="button">${en ? 'Cancel' : '取消'}</button>
+          <button class="dialog-btn primary" type="button">${en ? 'Save' : '保存'}</button>
+        </footer>
+      </div>
+    </main></html>`
+}
+
 async function captureAppPreview(browser) {
   if (!existsSync(mockupPath)) {
     throw new Error(`WinUI mockup not found: ${mockupPath}`)
@@ -372,7 +507,8 @@ const examples = [
   ['--subscription-only', 'subscription-ua', subscriptionExample],
   ['--import-only', 'subscription-result', importExample],
   ['--http-only', 'http-editor', en => editorExample(en, 'http')],
-  ['--mieru-only', 'mieru-editor', en => editorExample(en, 'mieru')]
+  ['--mieru-only', 'mieru-editor', en => editorExample(en, 'mieru')],
+  ['--route-only', 'scene-routes', routeEditorExample]
 ]
 const selected = examples.filter(([flag]) => process.argv.includes(flag))
 const all = selected.length === 0

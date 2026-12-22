@@ -26,6 +26,8 @@ Netch includes Mihomo and the components for Process, TUN and Share modes. When 
 
 Mihomo is the default. Netch selects sing-box or Xray-core based on the protocol and transport, and can bind a custom core to a protocol in Settings.
 
+In development builds, scenes with independent process routes, split TCP/UDP routing or front proxies run on one compatible Mihomo core and cannot mix in sing-box, Xray or different custom cores.
+
 Cores live in `bin/`. In-app updates preserve a local core that is newer than the bundled version.
 
 ## Subscription formats and settings {#subscription-formats}

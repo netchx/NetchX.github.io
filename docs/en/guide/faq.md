@@ -49,6 +49,20 @@ Yes. TUN mode uses the baseline x64 build of tun2socks and does not require AVX2
 
 Npcap and the Microsoft Visual C++ v14 (x64) runtime. The Downloads page checks these dependencies before probing or updating pcap2socks.
 
+## How do I set routes for a scene or different processes?
+
+Scene routes and front proxies are currently available in development builds only.
+
+When creating a scene, select the modes and an exit node, then open **Routing and front proxy**. Editing an existing scene opens the same route editor directly. Click a route title or pencil icon to set that group's front proxy, exit node, and TCP/UDP routes. The card marked **Default** also lets you set DNS separately. Click a mode row to move it to another route group or give it independent settings; non-process modes always follow the default route. Route grouping and matching order are independent, so use **Priority** to reorder modes separately. [See an example](./getting-started.md#scene-routes).
+
+## Why does a route fail when both nodes work separately?
+
+A successful test from this PC to each node does not confirm that the front proxy can connect to the exit. In **Edit scene → Test route**, results appear below the corresponding route card. If a full chained TCP test fails, Netch also checks the front proxy separately. That front-only latency is shown for diagnosis only and does not measure the whole route. If the front works but the chained session fails, check whether it can reach the exit's host and port and complete the protocol handshake. Try a front proxy on a different network or ask the provider whether chaining is supported. Netch does not silently bypass the front proxy.
+
+## Why do per-process route scenes require Mihomo? What should I do if a node becomes invalid?
+
+Scenes with independent routes or front proxies run on one compatible Mihomo core. Every node in the scene must work with that core; you cannot mix in sing-box, Xray or different custom cores. If a route references an invalid node, select a valid node in the scene editor before starting the scene.
+
 ## Which package should I download?
 
 Choose the self-contained package first; it requires no external runtime. The framework-dependent package is smaller but requires .NET 10 Runtime (x64).

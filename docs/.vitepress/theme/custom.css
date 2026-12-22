@@ -72,6 +72,10 @@ body {
   margin: 20px auto;
 }
 
+.vp-doc .guide-preview.wide {
+  width: min(652px, 100%);
+}
+
 html.dark .vp-doc .guide-preview.light-only,
 html:not(.dark) .vp-doc .guide-preview.dark-only {
   display: none;
