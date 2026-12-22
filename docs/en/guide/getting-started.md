@@ -121,6 +121,10 @@ Use the options icon in the header to pin the scene to the tray or assign a glob
 
 ## Updates
 
+By default, Netch checks for app, core and mode rule updates every 24 hours, even while running in the system tray. To change the interval or turn off automatic checks, go to **Settings → Updates and downloads → Automatic update checks**.
+
+If an automatic check fails, Netch waits until the next scheduled check. To retry immediately, select **Downloads → Check updates**.
+
 In-app updates preserve `data/`, `logging/` and `mode/`. For a manual update, extract the new package to a new folder, then copy `mode/` and `data/` from the old installation.
 
 When updating from `2.0.0` in the app, install `2.1.1` first.
