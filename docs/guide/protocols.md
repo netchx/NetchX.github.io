@@ -90,6 +90,12 @@ VLESS 和 VMess 可在原分享格式中保留 HTTP 方法 `method`。若还需�
 
 ### 证书校验与节点分享
 
+NaiveProxy 始终校验服务器证书。使用受信任的公网证书时，**CA 证书（PEM，可选）** 留空即可。使用私有 CA 时，请粘贴其根证书。如果节点地址是 IP，而证书签发给了域名，请在 **SNI** 中填写该域名。
+
+NaiveProxy 链接中的 `sni`、`servername`、`server_name` 和 `server-name` 必须指向同一域名。若域名冲突，或节点要求关闭 TLS、跳过证书校验、指定 ALPN 或自定义客户端指纹，Netch 会跳过该节点，继续导入其他节点。
+
+证书框只接受一个或多个完整的 PEM 证书块。旧节点中若混有私钥或其他文本，请先清除这些内容再分享。分享带 CA 证书的 NaiveProxy 节点时，Netch 会生成包含证书的 `Netch://` 链接。
+
 - TUIC 可以关闭 SNI 并继续校验证书。导入 sing-box 配置时，若未指定 `server_name`，Netch 使用服务器地址校验证书，保留独立的 WebSocket `Host` 请求头。
 - 导入 Xray 的 WebSocket、XHTTP 或 Mihomo 的 H2 节点时，若未指定 TLS 服务器名称，默认使用服务器地址。请求头中的 `Host` 不改变证书校验目标。
 - VLESS 和 Trojan 节点使用 REALITY 时，分享链接会保留 ALPN 协议及其顺序。

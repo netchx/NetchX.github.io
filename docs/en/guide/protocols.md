@@ -90,6 +90,12 @@ VLESS and VMess can keep `method` in their usual share formats. Netch uses a `Ne
 
 ### Certificate checks and node sharing
 
+NaiveProxy always verifies the server certificate. Leave **CA certificate (PEM, optional)** blank for a publicly trusted certificate. For a private CA, paste its root certificate. If you connect by IP and the certificate covers a domain name, enter that name in **SNI**.
+
+NaiveProxy links can use `sni`, `servername`, `server_name` or `server-name` for the same domain. If the names conflict, or a node disables TLS or certificate checks, sets ALPN or specifies a custom TLS client fingerprint, Netch skips that node and continues importing the others.
+
+The certificate field accepts one or more complete PEM certificate blocks. Remove private keys and other text from existing entries before sharing them. When you share a NaiveProxy node with a CA certificate, Netch includes the certificate in a `Netch://` link.
+
 - TUIC can verify certificates with SNI disabled. When a sing-box configuration omits `server_name`, Netch uses the server address for certificate checks and keeps the WebSocket `Host` header separate.
 - Xray WebSocket and XHTTP nodes and Mihomo H2 nodes use the server address for certificate checks when no TLS server name is set. The request’s `Host` header stays separate.
 - VLESS and Trojan share links preserve the order of ALPN protocols when using REALITY.
