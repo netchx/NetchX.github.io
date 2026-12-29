@@ -2,6 +2,15 @@
 
 See [GitHub Releases](https://github.com/NetchX/Netch/releases) for every version and checksum.
 
+## 2.3.0
+
+- Search and select multiple modes and an exit node when creating a scene. Drag process modes between groups and set their matching priority separately.
+- Assign separate routes to process modes, choose different exits for TCP and UDP, or add one front proxy per route. These features require all routes to use a single compatible Mihomo core.
+- Test routes in the scene editor to see TCP latency and UDP NAT type without changing the results in your node list.
+- Netch checks for app, core and mode rule updates every 24 hours by default. Checks follow your chosen interval even while Netch is in the system tray.
+- Improved SNI and CA certificate validation for NaiveProxy. Imports skip nodes with conflicting TLS settings. Netch prevents saving or sharing certificates mixed with private keys or other text.
+- New installations of sing-box use `1.14.10`.
+
 ## 2.2.0
 
 - Both packages now ship with Mihomo as the only preinstalled proxy core to reduce download size. Install Xray or sing-box from Downloads or confirm the download when you first connect to a node that needs it. Uninstalling a core keeps your nodes and settings.

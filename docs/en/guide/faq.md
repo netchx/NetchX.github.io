@@ -6,7 +6,9 @@ Process mode loads the NetFilter driver, TUN mode creates a virtual network adap
 
 ## Which Windows versions are supported?
 
-Windows 10 1809+ and Windows 11 x64. ARM64 devices cannot load the bundled x64 drivers.
+Netch targets Windows 10 1809 x64 or later, including Windows 11 x64. Use a [Windows version supported by .NET 10](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md). ARM64 devices cannot load the bundled x64 drivers.
+
+A user on Windows 10 20H2 reported an `Unknown Hard Error` at startup with both packages ([#1262](https://github.com/netchx/netch/issues/1262)). If you see the same error, update Windows and try again.
 
 ## Why does the same subscription work in another client but show no nodes in Netch?
 
@@ -51,7 +53,7 @@ Npcap and the Microsoft Visual C++ v14 (x64) runtime. The Downloads page checks 
 
 ## How do I set routes for a scene or different processes?
 
-Scene routes and front proxies are currently available in development builds only.
+Starting with 2.3.0, you can give each Process mode its own route and select separate TCP and UDP exits.
 
 When creating a scene, select the modes and an exit node, then open **Routing and front proxy**. Editing an existing scene opens the same route editor directly. Click a route title or pencil icon to set that group's front proxy, exit node, and TCP/UDP routes. The card marked **Default** also lets you set DNS separately. Click a mode row to move it to another route group or give it independent settings; non-process modes always follow the default route. Route grouping and matching order are independent, so use **Priority** to reorder modes separately. [See an example](./getting-started.md#scene-routes).
 

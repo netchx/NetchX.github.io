@@ -69,12 +69,6 @@ Netch 默认使用 Chrome 的 User-Agent 下载订阅。在「设置 → 网络 
 
 ## 4. 创建场景
 
-使用 **2.2.0** 时，在「场景」页新建场景，选择节点和工作模式，保存后启动。
-
-### 开发版的新建场景窗口
-
-以下界面、分流与前置代理功能尚未包含在 2.2.0 中。
-
 首次使用向导时，在左侧选择「指定程序」「网页代理」或「全部流量（TUN）」，在右侧配置所选模式。
 
 在「场景」页面点击「新建场景」。
@@ -87,7 +81,7 @@ Netch 默认使用 Chrome 的 User-Agent 下载订阅。在「设置 → 网络 
 <img class="guide-preview wide light-only" src="/scene-create.png" alt="新建场景，已选择两个模式和出口节点 HKG 01" />
 <img class="guide-preview wide dark-only" src="/scene-create-dark.png" alt="深色主题下新建场景，已选择两个模式和出口节点 HKG 01" />
 
-编辑已有场景时，仍直接打开原来的线路编辑窗口，可继续调整模式归组、前置代理、出口节点、TCP / UDP 线路和优先级。
+编辑已有场景时会直接打开线路编辑窗口，可调整模式归组、前置代理、出口节点、TCP / UDP 线路和优先级。
 
 ### 场景线路 {#scene-routes}
 

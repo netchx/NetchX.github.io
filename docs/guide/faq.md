@@ -6,7 +6,9 @@
 
 ## 支持哪些 Windows 版本？
 
-支持 Windows 10 1809+ 与 Windows 11 x64。ARM64 设备无法加载随包提供的 x64 驱动。
+Netch 的最低目标系统为 Windows 10 1809 x64，也可在 Windows 11 x64 上运行。请使用 [.NET 10 支持的 Windows 版本](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)。ARM64 设备无法加载随包提供的 x64 驱动。
+
+Windows 10 20H2 上曾有用户报告两种发行包都在启动时出现 `Unknown Hard Error`（[#1262](https://github.com/netchx/netch/issues/1262)）。遇到相同情况，请先更新 Windows 再试。
 
 ## 为什么同一个订阅链接在其他客户端能导入，Netch 却找不到节点？
 
@@ -51,7 +53,7 @@ TrustTunnel 的 `health-check`、ShadowQUIC 的 `zero-rtt` 等开关可填 `true
 
 ## 如何为场景或不同进程设置线路？
 
-场景线路和前置代理目前仅在开发版中提供。
+从 2.3.0 起，可为不同进程模式设置独立线路，也可分别指定 TCP 和 UDP 出口。
 
 新建场景时先选好模式和出口节点，再点击「分流与前置代理」。编辑已有场景时会直接打开线路编辑界面。点击线路标题或铅笔图标可设置该组的前置代理、出口节点及 TCP / UDP 线路；标有「默认」的卡片还可单独设置 DNS。点击模式行可把它移到其他线路组或改为独立设置，非进程模式固定跟随默认线路。线路归组与匹配顺序互不影响，可在「优先级」中单独排序。[查看设置示例](./getting-started.md#scene-routes)。
 

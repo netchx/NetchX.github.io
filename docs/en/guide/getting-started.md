@@ -69,12 +69,6 @@ If your provider only supplies a hostname, enter it in the AioDNS upstream setti
 
 ## 4. Create a scene
 
-In **2.2.0**, create a scene on the **Scenes** page, select a node and a mode, then save and start the scene.
-
-### Creating a scene in development builds
-
-The following layouts, split routing and front proxies are not included in 2.2.0.
-
 In the setup wizard, choose **Specific programs**, **Web proxy**, or **All traffic (TUN)** on the left. Configure the selected mode on the right.
 
 On the **Scenes** page, select **New scene**.
@@ -87,7 +81,7 @@ On the **Scenes** page, select **New scene**.
 <img class="guide-preview wide light-only" src="/scene-create-en.png" alt="New scene with two modes and exit node HKG 01 selected" />
 <img class="guide-preview wide dark-only" src="/scene-create-en-dark.png" alt="New scene in dark mode with two modes and exit node HKG 01 selected" />
 
-Editing an existing scene still opens the original route editor directly, where you can adjust mode groups, front proxies, exit nodes, TCP/UDP routes and priority.
+Editing an existing scene opens the route editor, where you can adjust mode groups, front proxies, exit nodes, TCP/UDP routes and priority.
 
 ### Scene routes {#scene-routes}
 
