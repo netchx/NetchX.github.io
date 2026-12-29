@@ -32,6 +32,8 @@ The setup wizard uses the provider’s suggested name and update interval for a 
 
 At launch, Netch refreshes due subscriptions in the background. Automatic connections use saved nodes without waiting for the refresh. Turn on **Settings → Updates and downloads → Update subscriptions at launch** to refresh all enabled subscriptions in the background every time Netch starts.
 
+Select the subscription progress in the title bar to see each result. You can keep using your nodes during the refresh. Select **Retry failed** to retry only the subscriptions that failed. When Netch is hidden in the tray, it sends a single notification only if a refresh fails.
+
 If Netch skips nodes, the subscription card shows how many and why. If parsing fails for every node, Netch keeps the existing list. A partial update replaces the group with the nodes that imported successfully.
 
 <img class="guide-preview light-only" src="/subscription-result-en.png" alt="Example subscription update with three skipped nodes, two with invalid values and one with missing fields" />

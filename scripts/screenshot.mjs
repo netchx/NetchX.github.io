@@ -284,6 +284,13 @@ async function captureAppPreview(browser) {
   await appLocator.waitFor({ state: 'visible' })
   const app = await appLocator.elementHandle()
   if (!app) throw new Error('WinUI scene preview not found')
+  await app.evaluate(element => {
+    const spacer = element.querySelector('.tb .s')
+    const status = document.createElement('span')
+    status.style.cssText = 'display:inline-flex;align-items:center;gap:7px;background:var(--ctl);border:1px solid var(--ctlb);border-radius:5px;padding:3px 9px;color:var(--ac)'
+    status.innerHTML = '<span style="width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%"></span>订阅 · 已完成 2/4 <span>⌄</span>'
+    spacer.before(status)
+  })
   await app.screenshot({ path: path.join(root, 'docs', 'public', 'app-preview.png') })
   await page.evaluate(() => document.querySelector('#mk')?.classList.add('dark'))
   await page.waitForTimeout(150)
@@ -292,6 +299,7 @@ async function captureAppPreview(browser) {
   await page.evaluate(() => document.querySelector('#mk')?.classList.remove('dark'))
   await app.evaluate((element) => {
     const pairs = [
+      ['订阅 · 已完成 2/4', 'Subscriptions · 2/4 complete'],
       ['新建场景', 'New scene'],
       ['节点不可用', 'Node unavailable'],
       ['Steam / Apex 加速', 'Steam / Apex'],
@@ -511,16 +519,15 @@ const examples = [
   ['--route-only', 'scene-routes', routeEditorExample]
 ]
 const selected = examples.filter(([flag]) => process.argv.includes(flag))
-const all = selected.length === 0
+const appOnly = process.argv.includes('--app-only')
+const all = selected.length === 0 && !appOnly
 const browser = await chromium.launch({ headless: true, channel: 'msedge' })
 try {
   for (const [, file, render] of all ? examples : selected) {
     await captureExample(browser, file, render)
   }
-  if (all) {
-    await captureAppPreview(browser)
-    await captureSitePreviews(browser)
-  }
+  if (all || appOnly) await captureAppPreview(browser)
+  if (all) await captureSitePreviews(browser)
 } finally {
   await browser.close()
 }
