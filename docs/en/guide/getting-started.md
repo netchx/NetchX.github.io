@@ -30,6 +30,8 @@ Choose **Import → Import from file** to open `.yaml`, `.yml`, `.txt`, `.json` 
 
 The setup wizard uses the provider’s suggested name and update interval for a new subscription. Later updates preserve your choices. If the provider supplies a subscription page, the card shows its domain. Click **Subscription page** to open it.
 
+At launch, Netch refreshes due subscriptions in the background. Automatic connections use saved nodes without waiting for the refresh. Turn on **Settings → Updates and downloads → Update subscriptions at launch** to refresh all enabled subscriptions in the background every time Netch starts.
+
 If Netch skips nodes, the subscription card shows how many and why. If parsing fails for every node, Netch keeps the existing list. A partial update replaces the group with the nodes that imported successfully.
 
 <img class="guide-preview light-only" src="/subscription-result-en.png" alt="Example subscription update with three skipped nodes, two with invalid values and one with missing fields" />
