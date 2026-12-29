@@ -19,7 +19,7 @@ const copy = {
     download: '下载最新版',
     docs: '阅读文档',
     meta: 'Windows 10 1809+ · 管理员运行 · GPLv3',
-    caption: 'Netch 2.x 开发版 · 场景页',
+    caption: 'Netch 2.3.1 · 场景页',
     facts: [
       { value: '4', label: '工作模式' },
       { value: '19', label: '代理协议' },
@@ -63,7 +63,7 @@ const copy = {
     download: 'Download latest',
     docs: 'Read the docs',
     meta: 'Windows 10 1809+ · Run as administrator · GPLv3',
-    caption: 'Netch 2.x development build · Scenes',
+    caption: 'Netch 2.3.1 · Scenes',
     facts: [
       { value: '4', label: 'Modes' },
       { value: '19', label: 'Protocols' },

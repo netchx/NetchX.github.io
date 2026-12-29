@@ -2,6 +2,14 @@
 
 See [GitHub Releases](https://github.com/NetchX/Netch/releases) for every version and checksum.
 
+## 2.3.1
+
+- Open **Background tasks** in the title bar to track subscriptions, downloads, rule syncs, update checks and latency tests from any page. Pause or resume downloads, stop a latency test, or select a task name to open its page.
+- Startup and scheduled refreshes now download, parse and match subscription nodes in the background. Automatic connections can use saved nodes immediately. When Netch is hidden in the tray, failed subscription updates generate one summary notification.
+- The node list updates changed rows while preserving filters, sorting, scroll position and selections for nodes that remain. Fixed an issue that could cause node deletions or bulk core assignments to be lost during a refresh.
+- Retry only failed subscriptions, or retry a failed save without downloading the nodes again. Retrying an interrupted rule sync skips files already written.
+- Updated bundled Mihomo to `1.19.36`. New on-demand installations use sing-box `1.14.12` and Xray `26.12.22`. Updated outbound and multiplexing settings for the new Xray configuration format.
+
 ## 2.3.0
 
 - Search and select multiple modes and an exit node when creating a scene. Drag process modes between groups and set their matching priority separately.
