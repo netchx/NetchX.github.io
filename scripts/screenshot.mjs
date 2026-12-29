@@ -288,7 +288,7 @@ async function captureAppPreview(browser) {
     const spacer = element.querySelector('.tb .s')
     const status = document.createElement('span')
     status.style.cssText = 'display:inline-flex;align-items:center;gap:7px;background:var(--ctl);border:1px solid var(--ctlb);border-radius:5px;padding:3px 9px;color:var(--ac)'
-    status.innerHTML = '<span style="width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%"></span>订阅 · 已完成 2/4 <span>⌄</span>'
+    status.innerHTML = '<span style="width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%"></span>2 个任务进行中 <span>⌄</span>'
     spacer.before(status)
   })
   await app.screenshot({ path: path.join(root, 'docs', 'public', 'app-preview.png') })
@@ -299,7 +299,7 @@ async function captureAppPreview(browser) {
   await page.evaluate(() => document.querySelector('#mk')?.classList.remove('dark'))
   await app.evaluate((element) => {
     const pairs = [
-      ['订阅 · 已完成 2/4', 'Subscriptions · 2/4 complete'],
+      ['2 个任务进行中', '2 tasks in progress'],
       ['新建场景', 'New scene'],
       ['节点不可用', 'Node unavailable'],
       ['Steam / Apex 加速', 'Steam / Apex'],

@@ -22,6 +22,12 @@ Netch includes Mihomo and the components for Process, TUN and Share modes. When 
 <img class="guide-preview light-only" src="/sources-en.png" alt="Automatic download channel and the selected HTTPS mirror" />
 <img class="guide-preview dark-only" src="/sources-en-dark.png" alt="Automatic download channel and the selected HTTPS mirror" />
 
+### Background tasks
+
+Select the progress indicator in the title bar to see subscription updates, latency tests, update checks, rule syncs and downloads. When several tasks are running, the indicator shows their count. Select a task name to open its page.
+
+You can pause, resume or cancel a download until installation starts. If the server omits the file size, Netch shows the bytes received and transfer speed. You can also stop a latency test, review errors or retry a failed task here.
+
 ## 3. Import nodes
 
 Open the **Nodes** page and import a subscription, a share link from the clipboard, or add a node manually.
@@ -32,7 +38,7 @@ The setup wizard uses the provider’s suggested name and update interval for a 
 
 At launch, Netch refreshes due subscriptions in the background. Automatic connections use saved nodes without waiting for the refresh. Turn on **Settings → Updates and downloads → Update subscriptions at launch** to refresh all enabled subscriptions in the background every time Netch starts.
 
-Select the subscription progress in the title bar to see each result. You can keep using your nodes during the refresh. Select **Retry failed** to retry only the subscriptions that failed. When Netch is hidden in the tray, it sends a single notification only if a refresh fails.
+Open **Background tasks** in the title bar to see each result. You can keep using your nodes during the refresh. Select **Retry failed** to retry only the subscriptions that failed. When Netch is hidden in the tray, it sends a single notification only if a refresh fails.
 
 If Netch skips nodes, the subscription card shows how many and why. If parsing fails for every node, Netch keeps the existing list. A partial update replaces the group with the nodes that imported successfully.
 
