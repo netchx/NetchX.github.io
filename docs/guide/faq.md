@@ -93,9 +93,16 @@ TrustTunnel 的 `health-check`、ShadowQUIC 的 `zero-rtt` 等开关可填 `true
 
 卸载可选核心时，Netch 只清理能够确认由本程序创建、路径匹配且未更改访问范围的防火墙规则。无标记的旧规则和用户限定了网络、接口或地址范围的规则会保留。卸载中断后，Netch 会在下次启动时继续清理。
 
-## 为什么提示下载文件未经验证？
+## 为什么更新被阻止？
 
-下载程序或核心时，Netch 会在解压前核对内置或官方发布的 SHA-256。校验不符会终止安装。若无法取得可信摘要，Netch 会列出来源和文件名，默认取消。仅使用镜像时，镜像提供的摘要不会作为独立验证依据。
+从 2.3.1 或更早版本首次升级时，旧客户端仍可能遇到 GitHub API 限流。如果旧版无法验证下载，请取消安装，对照[官方 Release](https://github.com/netchx/netch/releases) 的 SHA-256 校验压缩包，再[手动升级](../download.md#校验与更新)。
 
-<img class="guide-preview light-only" src="/verify-download.png" alt="未验证的镜像下载示例，默认选择取消" />
-<img class="guide-preview dark-only" src="/verify-download-dark.png" alt="未验证的镜像下载示例，默认选择取消" />
+支持签名更新的客户端通过三份静态清单检查程序、核心和规则。更新日志和已验证的核心历史版本也来自清单。默认每 24 小时自动检查一次，检查时不会替换正在使用的核心。
+
+- **显示缓存版本**时，只能确认上次验证的结果。恢复网络后，请重新检查。
+- **签名无效、清单过期或摘要冲突**时，安装会停止。请核对系统时间后重试，不要运行未经验证的包。
+- **仅使用镜像**时，客户端通过配置的镜像读取 GitHub Raw。WinTUN 需要访问其官网，请切换下载通道。GitHub API 限流不影响签名清单。
+- 自定义 PAC 地址、第三方模式源和自行选择的 ZIP 不在官方签名范围内，请确认来源可信。
+
+<img class="guide-preview light-only" src="/verify-download.png" alt="下载页提示当前显示的是缓存版本" />
+<img class="guide-preview dark-only" src="/verify-download-dark.png" alt="下载页提示当前显示的是缓存版本" />

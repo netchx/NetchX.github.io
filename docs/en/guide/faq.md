@@ -91,9 +91,16 @@ Netch checks free space on the installation drive and extracts the new files the
 
 When uninstalling a core, Netch removes only its own marked firewall rules for the exact executable path with the original access scope. It keeps unmarked legacy rules and rules you restricted to specific networks or interfaces. Netch retries interrupted removals on the next launch.
 
-## Why is a download marked as unverified?
+## Why was an update blocked?
 
-Before extracting an app or core download, Netch compares it with a built-in or official SHA-256 digest. A mismatch stops installation. If a trusted digest is unavailable, Netch shows the source and filename and defaults to Cancel. A digest from the same mirror does not count as independent verification.
+Netch 2.3.1 and earlier can still encounter GitHub API limits during the first upgrade. If the old client cannot verify a download, cancel it. Compare the archive with the SHA-256 on the [official release](https://github.com/netchx/netch/releases) and [upgrade manually](../download.md#verify-and-update).
 
-<img class="guide-preview light-only" src="/verify-download-en.png" alt="Example of an unverified mirror download with Cancel selected" />
-<img class="guide-preview dark-only" src="/verify-download-en-dark.png" alt="Example of an unverified mirror download with Cancel selected" />
+Clients with signed updates check the app, cores and rules against three static files. Release notes and verified core history come from those files. Automatic checks run every 24 hours by default. Checking does not replace running cores.
+
+- **Cached versions** are the last verified results. They do not confirm what is currently available. Check again once the source is reachable.
+- **Invalid signature, expired data or conflicting hashes** block installation. Check the system clock and retry. Do not run an unverified package.
+- **Mirror only** uses the configured mirror for GitHub Raw. WinTUN needs its own website. Select another channel for that download. A GitHub API limit does not block signed feeds.
+- Custom PAC URLs, third-party mode sources and ZIP files you select are outside official verification. Use sources you trust.
+
+<img class="guide-preview light-only" src="/verify-download-en.png" alt="Downloads showing cached version information" />
+<img class="guide-preview dark-only" src="/verify-download-en-dark.png" alt="Downloads showing cached version information" />

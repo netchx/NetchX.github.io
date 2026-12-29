@@ -511,7 +511,30 @@ async function captureSitePreviews(browser) {
   }
 }
 
+function updateExample(en) {
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><style>
+    :root { color-scheme: light dark; --line: light-dark(#dedede,#494949); --muted: light-dark(#626262,#ccc) }
+    body { margin:0; font:14px "Segoe UI","Microsoft YaHei UI",sans-serif; color:light-dark(#202020,#fff) }
+    main { box-sizing:border-box; width:680px; padding:22px; background:light-dark(#f5f5f5,#202020); border-radius:10px }
+    header,section { display:flex; align-items:center; gap:14px }
+    header { font-size:22px; font-weight:600; margin-bottom:16px }
+    small { margin-left:auto; font-size:13px; font-weight:400; color:var(--muted) }
+    button,section,aside { background:light-dark(#fff,#2b2b2b); border:1px solid var(--line); border-radius:7px; padding:14px }
+    button { color:inherit; font:14px "Segoe UI","Microsoft YaHei UI",sans-serif; padding:7px 14px }
+    aside { background:light-dark(#fff4ce,#433519); line-height:1.6; margin-bottom:12px }
+    div { font:13px Consolas,monospace; color:var(--muted); margin-top:5px }
+    span { margin-left:auto; color:light-dark(#005fb8,#60cdff) }
+    section+section { margin-top:8px }
+  </style><main>
+    <header>${en ? 'Downloads' : '下载'}<small>${en ? 'Last checked 18:20' : '上次检查 18:20'}</small><button>⟳　${en ? 'Check for updates' : '检查更新'}</button></header>
+    <aside>${en ? 'Showing cached versions. Check again to confirm the latest version.' : '显示的是缓存版本。请重新检查以确认最新版本。'}</aside>
+    <section><article><b>Netch</b><div>v2.3.1</div></article><span>${en ? 'Release notes' : '更新日志'}</span></section>
+    <section><article><b>Mihomo</b><div>1.19.36</div></article><small>•••</small></section>
+  </main></html>`
+}
+
 const examples = [
+  ['--updates-only', 'verify-download', updateExample],
   ['--subscription-only', 'subscription-ua', subscriptionExample],
   ['--import-only', 'subscription-result', importExample],
   ['--http-only', 'http-editor', en => editorExample(en, 'http')],
