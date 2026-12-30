@@ -17,7 +17,7 @@ Netch 随包提供 Mihomo、进程、TUN 和共享模式组件。首次启动需
 <img class="guide-preview light-only" src="/downloads.png" alt="下载页中的可选核心" />
 <img class="guide-preview dark-only" src="/downloads-dark.png" alt="下载页中的可选核心" />
 
-「设置 → 更新与下载 → 下载通道」默认使用 GitHub。选择「自动」后，GitHub 下载失败时会通过所选 HTTPS 镜像重试一次。手动取消不会触发重试。订阅下载不受此设置影响。
+「设置 → 更新与下载 → 下载通道」默认使用直连。选择「自动」后，GitHub 下载失败时会通过所选 HTTPS 镜像重试一次。手动取消不会触发重试。订阅下载不受此设置影响。
 
 <img class="guide-preview light-only" src="/sources.png" alt="自动下载通道与所选 HTTPS 镜像" />
 <img class="guide-preview dark-only" src="/sources-dark.png" alt="自动下载通道与所选 HTTPS 镜像" />
@@ -125,7 +125,7 @@ Netch 默认使用 Chrome 的 User-Agent 下载订阅。在「设置 → 网络 
 
 ## 更新
 
-Netch 默认每 24 小时自动检查一次程序、核心和模式规则的更新，常驻托盘时也会检查。你可以在「设置 → 更新与下载 → 自动检查更新」中调整间隔或关闭自动检查。
+Netch 默认每 24 小时自动检查一次程序、核心、模式规则和 PAC 列表的更新，常驻托盘时也会检查。你可以在「设置 → 更新与下载 → 自动检查更新」中调整间隔或关闭自动检查。
 
 自动检查失败后，Netch 会等到下个检查周期再试。如需立即重试，请点击「下载 → 检查更新」。
 

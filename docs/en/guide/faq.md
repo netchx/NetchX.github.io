@@ -95,11 +95,12 @@ When uninstalling a core, Netch removes only its own marked firewall rules for t
 
 Netch 2.3.1 and earlier can still encounter GitHub API limits during the first upgrade. If the old client cannot verify a download, cancel it. Compare the archive with the SHA-256 on the [official release](https://github.com/netchx/netch/releases) and [upgrade manually](../download.md#verify-and-update).
 
-Clients with signed updates check the app, cores and rules against three static files. Release notes and verified core history come from those files. Automatic checks run every 24 hours by default. Checking does not replace running cores.
+The signed update feature shown below is available in development builds. Netch 2.3.1 still uses the previous update process. The new client checks the app, cores and rules against three signed files on the Netch website. Release notes and verified core history come from those files. Automatic checks run every 24 hours by default. Checking does not replace running cores.
 
 - **Cached versions** are the last verified results. They do not confirm what is currently available. Check again once the source is reachable.
 - **Invalid signature, expired data or conflicting hashes** block installation. Check the system clock and retry. Do not run an unverified package.
-- **Mirror only** uses the configured mirror for GitHub Raw. WinTUN needs its own website. Select another channel for that download. A GitHub API limit does not block signed feeds.
+- **Mirror only** uses the configured mirror for GitHub Raw. If the mirror returns a redirect, select another mirror. WinTUN needs its own website. Select another channel for that download. A GitHub API limit does not block signed feeds.
+- **Retry** uses the app version you selected. If the available version or channel has changed, check for updates and select the new package. A PAC update cannot replace a newer installed release with an older one.
 - Custom PAC URLs, third-party mode sources and ZIP files you select are outside official verification. Use sources you trust.
 
 <img class="guide-preview light-only" src="/verify-download-en.png" alt="Downloads showing cached version information" />

@@ -528,7 +528,7 @@ function updateExample(en) {
   </style><main>
     <header>${en ? 'Downloads' : '下载'}<small>${en ? 'Last checked 18:20' : '上次检查 18:20'}</small><button>⟳　${en ? 'Check for updates' : '检查更新'}</button></header>
     <aside>${en ? 'Showing cached versions. Check again to confirm the latest version.' : '显示的是缓存版本。请重新检查以确认最新版本。'}</aside>
-    <section><article><b>Netch</b><div>v2.3.1</div></article><span>${en ? 'Release notes' : '更新日志'}</span></section>
+    <section><article><b>Netch</b><div>${en ? 'Development build' : '开发版'}</div></article><span>${en ? 'Release notes' : '更新日志'}</span></section>
     <section><article><b>Mihomo</b><div>1.19.36</div></article><small>•••</small></section>
   </main></html>`
 }
