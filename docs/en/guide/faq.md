@@ -11,6 +11,7 @@ Process mode loads the NetFilter driver, TUN mode creates a virtual network adap
 **Development builds (unreleased)**
 
 - If the main file is missing or corrupt, Netch tries to restore it from `data/settings.json.bak`. Damaged files get a `.corrupt.timestamp` suffix. If another program has locked a file, close that program and restart Netch.
+- If your download history looks empty or a mode or PAC update reports a cache read error, close any program holding the file open. Then reopen Downloads or retry the update. You can leave the history and rule manifests in place.
 - The updater in development builds tries to restore the previous files if file replacement or process creation fails. Automatic rollback is not guaranteed after a power loss, forced shutdown of the installer or a crash of the new process. If rollback is incomplete, keep the backup folder shown in the error, check `data/update-error.log` and extract a full release into a new folder before moving your data.
 - If Windows temporarily fails to restore the system proxy, Netch keeps the recovery record and retries on startup or before taking over the proxy again. To clear the proxy and PAC manually, use the maintenance action in Settings.
 
