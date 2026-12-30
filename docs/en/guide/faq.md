@@ -4,6 +4,16 @@
 
 Process mode loads the NetFilter driver, TUN mode creates a virtual network adapter, and Web Proxy changes the system proxy. These operations require elevation.
 
+## What if my settings are missing or an update is interrupted?
+
+**2.3.1 and earlier** — If the main settings file is missing, close Netch and back up the entire `data` folder. Copy a valid `settings.json.bak` to `settings.json` before restarting Netch.
+
+**Development builds (unreleased)**
+
+- If the main file is missing or corrupt, Netch tries to restore it from `data/settings.json.bak`. Damaged files get a `.corrupt.timestamp` suffix. If another program has locked a file, close that program and restart Netch.
+- The updater in development builds tries to restore the previous files if file replacement or process creation fails. Automatic rollback is not guaranteed after a power loss, forced shutdown of the installer or a crash of the new process. If rollback is incomplete, keep the backup folder shown in the error, check `data/update-error.log` and extract a full release into a new folder before moving your data.
+- If Windows temporarily fails to restore the system proxy, Netch keeps the recovery record and retries on startup or before taking over the proxy again. To clear the proxy and PAC manually, use the maintenance action in Settings.
+
 ## Which Windows versions are supported?
 
 Netch targets Windows 10 1809 x64 or later, including Windows 11 x64. Use a [Windows version supported by .NET 10](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md). ARM64 devices cannot load the bundled x64 drivers.

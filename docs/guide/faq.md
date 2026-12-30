@@ -4,6 +4,16 @@
 
 进程模式需要加载 NetFilter 驱动，TUN 模式需要创建虚拟网卡，网页代理需要修改系统代理设置。普通权限无法完成这些操作。
 
+## 配置文件丢失或更新中断怎么办？
+
+**2.3.1 及更早版本**：如果发现主配置丢失，请先退出 Netch 并备份整个 `data` 目录，再把有效的 `settings.json.bak` 复制为 `settings.json`，然后重新启动。
+
+**开发版（尚未发布）**
+
+- 主配置缺失或损坏时，Netch 会尝试从 `data/settings.json.bak` 恢复。损坏的文件以 `.corrupt.时间戳` 结尾。文件被占用时，先关闭占用程序，再启动 Netch。
+- 使用开发版内置更新器时，如果替换文件或创建新版进程失败，安装程序会尝试恢复旧文件。停电、强制结束安装程序或新版启动后崩溃时，无法保证自动回滚。若提示回滚未完成，请保留提示中的备份目录，查看 `data/update-error.log`，并将完整发行包解压到新目录后再迁移用户数据。
+- Windows 暂时无法恢复系统代理时，Netch 会保留恢复记录，在下次启动或再次接管系统代理前重试。需要手动清除代理和 PAC 时，可使用设置中的维护操作。
+
 ## 支持哪些 Windows 版本？
 
 Netch 的最低目标系统为 Windows 10 1809 x64，也可在 Windows 11 x64 上运行。请使用 [.NET 10 支持的 Windows 版本](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)。ARM64 设备无法加载随包提供的 x64 驱动。
