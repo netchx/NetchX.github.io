@@ -4,42 +4,30 @@ Netch 提供四种工作模式。进程模式适合 PC 游戏，TUN 模式覆盖
 
 | 模式 | 机制 | 适用场景 | 额外条件 |
 | --- | --- | --- | --- |
-| **进程模式** | NetFilter 驱动按进程与目标 IP 拦截 | PC 游戏首选，支持实时连接监控与热规则 | 系统 BFE 服务需运行 |
+| **进程模式** | NetFilter（默认）或 [WinDivert](https://github.com/basil00/WinDivert)（开发版），按进程与目标 IP 拦截 | PC 游戏，支持实时连接监控与热规则 | 系统 BFE 服务需运行 |
 | **TUN 模式** | WinTUN + tun2socks + 内置 AioDNS | 难捕获游戏、UWP 与全局/分流路由 | 支持无 AVX2 的 x64 CPU |
 | **共享模式** | `pcap2socks` 抓包转发 | 主机（PS / Xbox / Switch）及局域网设备 | 需安装 Npcap 与 VC++ x64 |
 | **网页代理** | 本地混合端口 + WinINet / PAC 系统代理 | 浏览器与日常网页，免驱动、无 UDP 要求 | 无 |
 
-## 进程驱动（开发版）
-
-**NetFilter（NF）** 仍是默认驱动。旧配置无需修改。断开连接后，打开 **设置 → 网络 → 进程模式**。所选驱动对所有进程模式生效，运行驱动显示当前实际接管流量的驱动。
+断开连接后，可在「设置 → 网络 → 进程模式」中切换驱动。
 
 <img class="guide-preview wide light-only" src="/driver.png" alt="选择 WinDivert 后显示未运行，提示缺少组件和管理员权限" />
 <img class="guide-preview wide dark-only" src="/driver-dark.png" alt="深色设置页中 WinDivert 的缺件和权限提示" />
 
-**WinDivert（开发版）** 可以在没有 NF 的 Windows x64 机器上运行。完整解压测试包，以管理员身份启动。保留 `bin` 中配套的 `RouteHelper.bin`、`WDSocks.exe`、`WinDivert.dll` 和 `WinDivert64.sys`，这几个文件随客户端一起更新。
-
-1. 选择现有进程模式或添加规则。进程名、目录和正则表达式都可以使用，例如 `Discord`、`\\steamapps\\`、`\\game\.exe$`。无需填写完整安装路径。启用「处理子进程」后，程序自身未命中时再检查父进程。
-2. 只按程序代理时，「代理这些 IP / CIDR」留空即可。不同进程组可以配置不同的网段和出口。TCP、UDP 可以分别选择代理或直连。DNS 劫持可单独指定出口。ICMP 响应是本机模拟的回显，不能用于判断代理延迟。
-3. 直接启动或切换场景。已打开的程序可以新建代理连接。已经建立的 TCP 连接仍使用原有路径。要让旧连接立即重新选路，需由应用重新建立连接。
-
-这版在隔离的 Windows 10 x64 环境中验证了双栈连接、重传和异常恢复。长时间传输大文件或同时建立多条 TCP 连接时，两种驱动的速度和 CPU 开销可能不同。切换前建议用常用程序实测。
-
-**查看连接与修改规则**
-
-「连接」页可查看目标、速率、命中规则和实际出口，断开转发连接，记录日志，临时添加或撤销规则。需要下次继续使用的规则请保存。开启未命中跟踪后，无法确认的直连流量显示为短横线。
-
-<img class="guide-preview wide light-only" src="/forwarded.png" alt="WinDivert 连接页中的 TCP、UDP、DNS 连接和实际出口" />
-<img class="guide-preview wide dark-only" src="/forwarded-dark.png" alt="深色连接页中的进程、命中规则和流量" />
-
-**停止与恢复**
-
-- 转发程序只在本机回环地址监听，优先使用 TCP 39179。端口被占用时自动另选端口。在「设置 → 维护 → WinDivert 诊断」查看组件、服务和保护状态。
-- 全局 DNS 也可能命中后台程序。若断开或异常退出后保护仍在，可从原目录重新打开 Netch，连接 WinDivert。切回 NF 前先退出受保护的应用。如果确认要允许它们直连，在「设置 → 网络」选择「解除 WinDivert 保护」。直连可能暴露本机 IP。
-- 共享端口或缺失系统事件可能导致无法确认发送进程。为避免意外直连，需要代理的流量在归属不清时可能被阻断。Netch 不会自动切换驱动。
-
 ## 应用进程规则
 
+可按进程名、目录或正则表达式匹配程序。开启「处理子进程」后，程序本身未命中时会继续匹配父进程。
+
+只按进程代理时，将「代理这些 IP / CIDR」留空即可。TCP 和 UDP 可分别设置为代理或直连，DNS 劫持可单独指定出口。
+
 更新模式规则后，在场景中选择 **ChatGPT / Codex** 可代理这两个应用，默认不处理本地回环连接。使用 Unity 时，选择 **Unity Hub** 可同时覆盖编辑器、授权客户端和 Package Manager。已有场景可以继续使用原来的 Unity 规则。
+
+## 连接与热规则
+
+在「连接」页可查看目标、速率、命中规则和实际出口，也可断开转发连接、添加或撤销临时规则。若要下次继续使用，请保存规则。
+
+<img class="guide-preview wide light-only" src="/forwarded.png" alt="连接页中的 TCP、UDP、DNS 连接和实际出口" />
+<img class="guide-preview wide dark-only" src="/forwarded-dark.png" alt="深色连接页中的进程、命中规则和流量" />
 
 ## 同步模式规则
 

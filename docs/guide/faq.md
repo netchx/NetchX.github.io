@@ -2,7 +2,7 @@
 
 ## 为什么需要管理员权限？
 
-进程模式需要加载 NetFilter 驱动，TUN 模式需要创建虚拟网卡，网页代理需要修改系统代理设置。普通权限无法完成这些操作。
+进程模式需要加载所选驱动，TUN 模式需要创建虚拟网卡，网页代理需要修改系统代理设置。普通权限无法完成这些操作。
 
 ## 配置文件丢失或更新中断怎么办？
 
@@ -43,14 +43,20 @@ TrustTunnel 的 `health-check`、ShadowQUIC 的 `zero-rtt` 等开关可填 `true
 
 ## 进程模式启动失败怎么办？
 
-先确认系统 BFE 服务正在运行，再检查杀毒软件是否拦截了 Netch 的驱动或 Redirector 组件。Netch 的环境诊断会列出缺失或过期的文件。
+先在「设置 → 网络 → 进程模式」查看提示。确认系统 BFE 服务正在运行，并检查安全软件是否拦截了所选驱动或相关组件。
+
+## 断开 WinDivert 后，为什么应用仍无法联网？
+
+WinDivert 保护可能仍在阻止应用直连。请从原目录重新打开 Netch 并重新连接 WinDivert。切回 NetFilter 前，请先关闭受保护的应用。
+
+如需允许直连，请在「设置 → 网络」中选择「解除 WinDivert 保护」并确认。直连可能暴露本机 IP。
 
 ## 反作弊软件提示 netfilter2.sys 不兼容怎么办？
 
-进程模式使用 NetFilter 驱动。首次启用进程模式时，Netch 可能安装并注册 `netfilter2.sys`；断开连接不会自动卸载该驱动。部分反作弊软件（例如 Riot Vanguard）会把它识别为不兼容软件，出现 `VAN: INCOMPATIBLE SOFTWARE`。
+首次在进程模式中使用 NetFilter 时，Netch 可能安装并注册 `netfilter2.sys`；断开连接不会自动卸载该驱动。部分反作弊软件（例如 Riot Vanguard）会把它识别为不兼容软件，出现 `VAN: INCOMPATIBLE SOFTWARE`。
 
 - Netch 不提供绕过反作弊检测的方案，也不能保证与所有反作弊软件兼容。
-- 如果不再使用进程模式，可在「设置」的维护操作中执行「卸载 NF 驱动服务」，然后重启系统。
+- 如果不再使用 NetFilter，可在「设置」的维护操作中执行「卸载 NF 驱动服务」，然后重启系统。
 - 仅切换到 TUN 或网页代理并不保证通过反作弊检查；请遵循游戏与反作弊服务的官方说明。
 - 相关反馈：[#1218](https://github.com/NetchX/Netch/issues/1218)
 

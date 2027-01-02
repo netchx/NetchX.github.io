@@ -10,7 +10,7 @@ Extract the entire archive and keep the `bin/`, `mode/`, `logging/`, `data/` and
 
 Run `Netch.App.exe` as administrator.
 
-On first launch, Windows may ask for administrator permission or prompt you to install a network component. Process mode depends on the NetFilter driver and the Windows BFE service. TUN mode creates a virtual network adapter.
+On first launch, Windows may ask for administrator permission or prompt you to install a network component. Process mode requires the selected driver and the Windows BFE service. TUN mode creates a virtual network adapter.
 
 Netch includes Mihomo and the components for Process, TUN and Share modes. When a node first needs sing-box or Xray, confirm the download to continue. You can also install cores in advance under **Downloads → App and cores**, or choose **More actions → Install from ZIP** on the core row.
 

@@ -2,7 +2,7 @@
 
 ## Why does Netch need administrator permissions?
 
-Process mode loads the NetFilter driver, TUN mode creates a virtual network adapter, and Web Proxy changes the system proxy. These operations require elevation.
+Process mode loads the selected driver, TUN mode creates a virtual network adapter, and Web Proxy changes the system proxy. These operations require elevation.
 
 ## What if my settings are missing or an update is interrupted?
 
@@ -43,14 +43,20 @@ Nodes in different subscriptions have separate local IDs. If the provider reorde
 
 ## Process mode fails to start. What should I check?
 
-Confirm that the Windows BFE service is running, then check whether security software is blocking Netch's driver or Redirector component. Netch's environment diagnostics list missing or outdated files.
+Check **Settings → Network → Process mode** for warnings. Make sure the Windows BFE service is running and check whether security software blocked the selected driver or its components.
+
+## Why are apps still offline after I disconnect WinDivert?
+
+WinDivert protection may still be blocking direct connections. Reopen Netch from the same folder and reconnect with WinDivert. Close protected apps before switching back to NetFilter.
+
+To allow direct connections, select **Settings → Network → End WinDivert protection** and confirm. This can expose your IP address.
 
 ## Anti-cheat software reports netfilter2.sys as incompatible. What should I do?
 
-Process mode uses the NetFilter driver. The first time you enable Process mode, Netch may install and register `netfilter2.sys` in the Windows drivers directory. Disconnecting does not uninstall the driver. Some anti-cheat services, such as Riot Vanguard, treat it as incompatible software and show `VAN: INCOMPATIBLE SOFTWARE`.
+The first time you use NetFilter in Process mode, Netch may install and register `netfilter2.sys` in the Windows drivers directory. Disconnecting does not uninstall the driver. Some anti-cheat services, such as Riot Vanguard, treat it as incompatible software and show `VAN: INCOMPATIBLE SOFTWARE`.
 
 - Netch does not provide a way to bypass anti-cheat checks and cannot guarantee compatibility with every anti-cheat service.
-- If you no longer use Process mode, run "Uninstall NF driver service" from the maintenance actions in Settings, then restart Windows.
+- If you no longer use NetFilter, run "Uninstall NF driver service" from the maintenance actions in Settings, then restart Windows.
 - Switching to TUN or Web Proxy mode does not guarantee that anti-cheat checks will pass. Follow the game's and anti-cheat service's official guidance.
 - Related report: [#1218](https://github.com/NetchX/Netch/issues/1218)
 
