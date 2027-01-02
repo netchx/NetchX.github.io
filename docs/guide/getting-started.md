@@ -17,7 +17,9 @@ Netch 随包提供 Mihomo、进程、TUN 和共享模式组件。首次启动需
 <img class="guide-preview light-only" src="/downloads.png" alt="下载页中的可选核心" />
 <img class="guide-preview dark-only" src="/downloads-dark.png" alt="下载页中的可选核心" />
 
-「设置 → 更新与下载 → 下载通道」默认使用直连。选择「自动」后，GitHub 下载失败时会通过所选 HTTPS 镜像重试一次。手动取消不会触发重试。订阅下载不受此设置影响。
+Netch 2.3.1 默认直连。开发版全新安装时默认选择「自动」，升级时保留原设置。可在「设置 → 更新与下载 → 下载通道」中更改。
+
+在开发版中，选择「自动」后，从 GitHub 下载程序、核心或官方规则时会先尝试直连，网络请求失败后再通过所选 HTTPS 镜像重试一次。手动取消不会触发重试。此模式下，自定义模式仓库只走直连。下载通道不影响订阅。
 
 <img class="guide-preview light-only" src="/sources.png" alt="自动下载通道与所选 HTTPS 镜像" />
 <img class="guide-preview dark-only" src="/sources-dark.png" alt="自动下载通道与所选 HTTPS 镜像" />

@@ -17,7 +17,9 @@ Netch includes Mihomo and the components for Process, TUN and Share modes. When 
 <img class="guide-preview light-only" src="/downloads-en.png" alt="Optional cores in Downloads" />
 <img class="guide-preview dark-only" src="/downloads-en-dark.png" alt="Optional cores in Downloads" />
 
-**Settings → Updates and downloads → Download channel** uses a direct connection by default. Choose **Automatic** to retry a failed GitHub download once through the selected HTTPS mirror. Cancelling stops the download. This setting does not affect subscriptions.
+Netch 2.3.1 uses a direct connection by default. The development build defaults to **Automatic** on new installations and keeps your existing setting on upgrade. You can change this under **Settings → Updates and downloads → Download channel**.
+
+In the development build, **Automatic** tries a direct connection for GitHub downloads of the app, cores and official rules. If the network request fails, Netch retries once through the selected HTTPS mirror. Cancelling stops retries. **Automatic** always connects directly to custom mode repositories. The download channel does not affect subscriptions.
 
 <img class="guide-preview light-only" src="/sources-en.png" alt="Automatic download channel and the selected HTTPS mirror" />
 <img class="guide-preview dark-only" src="/sources-en-dark.png" alt="Automatic download channel and the selected HTTPS mirror" />
